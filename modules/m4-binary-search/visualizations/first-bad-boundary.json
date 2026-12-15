@@ -1,0 +1,137 @@
+{
+  "description": "First Bad Version with versions 1 to 8, where version 5 is the first bad one. low and high mark the versions still possible. Version 4 is good, so low moves past it. Version 6 is bad, so high moves to it. Version 5 is bad, so high moves to 5. Now low and high meet at version 5, the answer, after 3 checks.",
+  "structures": [
+    {
+      "id": "v",
+      "kind": "array",
+      "label": "versions 1 to 8 (index 0 is version 1)"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "low = version 1, high = version 8.",
+      "state": {
+        "v": {
+          "kind": "array",
+          "items": [
+            "1 ok",
+            "2 ok",
+            "3 ok",
+            "4 ok",
+            "5 bad",
+            "6 bad",
+            "7 bad",
+            "8 bad"
+          ],
+          "pointers": {
+            "low": 0,
+            "high": 7
+          }
+        }
+      }
+    },
+    {
+      "caption": "mid = (1 + 8) // 2 = 4. Version 4 is ok, so the first bad one is later: low = 5.",
+      "state": {
+        "v": {
+          "kind": "array",
+          "items": [
+            "1 ok",
+            "2 ok",
+            "3 ok",
+            "4 ok",
+            "5 bad",
+            "6 bad",
+            "7 bad",
+            "8 bad"
+          ],
+          "pointers": {
+            "low": 0,
+            "mid": 3,
+            "high": 7
+          }
+        }
+      },
+      "highlight": [
+        "v/3"
+      ]
+    },
+    {
+      "caption": "mid = (5 + 8) // 2 = 6. Version 6 is bad, so the first bad one is 6 or earlier: high = 6.",
+      "state": {
+        "v": {
+          "kind": "array",
+          "items": [
+            "1 ok",
+            "2 ok",
+            "3 ok",
+            "4 ok",
+            "5 bad",
+            "6 bad",
+            "7 bad",
+            "8 bad"
+          ],
+          "pointers": {
+            "low": 4,
+            "mid": 5,
+            "high": 7
+          }
+        }
+      },
+      "highlight": [
+        "v/5"
+      ]
+    },
+    {
+      "caption": "mid = (5 + 6) // 2 = 5. Version 5 is bad: high = 5.",
+      "state": {
+        "v": {
+          "kind": "array",
+          "items": [
+            "1 ok",
+            "2 ok",
+            "3 ok",
+            "4 ok",
+            "5 bad",
+            "6 bad",
+            "7 bad",
+            "8 bad"
+          ],
+          "pointers": {
+            "low": 4,
+            "mid": 4,
+            "high": 5
+          }
+        }
+      },
+      "highlight": [
+        "v/4"
+      ]
+    },
+    {
+      "caption": "low = high = 5: the loop stops. Version 5 is the first bad one, found with 3 checks.",
+      "state": {
+        "v": {
+          "kind": "array",
+          "items": [
+            "1 ok",
+            "2 ok",
+            "3 ok",
+            "4 ok",
+            "5 bad",
+            "6 bad",
+            "7 bad",
+            "8 bad"
+          ],
+          "pointers": {
+            "low": 4,
+            "high": 4
+          }
+        }
+      },
+      "highlight": [
+        "v/4"
+      ]
+    }
+  ]
+}

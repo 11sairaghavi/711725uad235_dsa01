@@ -1,0 +1,119 @@
+{
+  "description": "The call stack during show(3), where print comes after the recursive call. show(3), show(2), show(1) and show(0) are pushed in turn, printing nothing. show(0) returns at once. Then, as each call is popped, it prints its own n: 1, then 2, then 3.",
+  "structures": [
+    {
+      "id": "calls",
+      "kind": "stack",
+      "label": "Call stack"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "show(3) starts. Before printing, it must call show(2).",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "show(3)"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/0"
+      ]
+    },
+    {
+      "caption": "show(2) is pushed. It must call show(1) first.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "show(3)",
+            "show(2)"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/1"
+      ]
+    },
+    {
+      "caption": "show(1) is pushed. It must call show(0) first.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "show(3)",
+            "show(2)",
+            "show(1)"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/2"
+      ]
+    },
+    {
+      "caption": "show(0) is pushed: the base case. It returns straight away.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "show(3)",
+            "show(2)",
+            "show(1)",
+            "show(0)"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/3"
+      ]
+    },
+    {
+      "caption": "Back in show(1): its call is done, so it prints 1 and returns.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "show(3)",
+            "show(2)",
+            "show(1)"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/2"
+      ]
+    },
+    {
+      "caption": "Back in show(2): it prints 2 and returns.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "show(3)",
+            "show(2)"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/1"
+      ]
+    },
+    {
+      "caption": "Back in show(3): it prints 3 and returns. Output: 1, 2, 3.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "show(3)"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/0"
+      ]
+    }
+  ]
+}

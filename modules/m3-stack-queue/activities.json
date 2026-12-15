@@ -1,0 +1,398 @@
+[
+  {
+    "id": "m3-real-life",
+    "type": "multi-select",
+    "version": 1,
+    "title": "Last in, first out",
+    "prompt": "Which of these work **last in, first out**, like a stack? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Undo button in a text editor",
+        "explanation": "Undo reverses your most recent change first."
+      },
+      {
+        "id": "b",
+        "text": "The browser's Back button",
+        "explanation": "Back returns to the page you visited most recently."
+      },
+      {
+        "id": "c",
+        "text": "Print jobs waiting for the printer",
+        "explanation": "The first job sent prints first: that is a queue."
+      },
+      {
+        "id": "d",
+        "text": "The line at the canteen counter",
+        "explanation": "First come, first served: a queue."
+      },
+      {
+        "id": "e",
+        "text": "A pile of plates",
+        "explanation": "You take the plate that was put on top last."
+      }
+    ],
+    "correct_options": [
+      "a",
+      "b",
+      "e"
+    ],
+    "hints": [
+      "Ask: is the one that came most recently handled first?"
+    ]
+  },
+  {
+    "id": "m3-match-ops",
+    "type": "matching",
+    "version": 1,
+    "title": "Stack and queue in Python",
+    "prompt": "Match each Python call to what it does. `stack` is a list and `queue` is a `deque`.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "`stack.append(x)`"
+      },
+      {
+        "id": "l2",
+        "text": "`stack.pop()`"
+      },
+      {
+        "id": "l3",
+        "text": "`stack[-1]`"
+      },
+      {
+        "id": "l4",
+        "text": "`queue.append(x)`"
+      },
+      {
+        "id": "l5",
+        "text": "`queue.popleft()`"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "push x onto the top of the stack"
+      },
+      {
+        "id": "r4",
+        "text": "x joins the back of the queue"
+      },
+      {
+        "id": "r3",
+        "text": "look at the top item without removing it"
+      },
+      {
+        "id": "r5",
+        "text": "the item at the front leaves the queue"
+      },
+      {
+        "id": "r2",
+        "text": "take the top item off the stack"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      },
+      {
+        "left": "l5",
+        "right": "r5"
+      }
+    ]
+  },
+  {
+    "id": "m3-predict-stack",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: a list as a stack",
+    "prompt": "What does this program print? Write each value on its own line.",
+    "language": "python",
+    "code": "stack = []\nstack.append(\"a\")\nstack.append(\"b\")\nstack.append(\"c\")\nprint(stack.pop())\nstack.append(\"d\")\nprint(stack[-1])\nprint(stack)",
+    "expected_output": "c\nd\n['a', 'b', 'd']",
+    "hints": [
+      "`pop()` takes the item added last.",
+      "`[-1]` looks at the top without removing it."
+    ]
+  },
+  {
+    "id": "m3-predict-queue",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: a deque as a queue",
+    "prompt": "What does this program print? Write each value on its own line.",
+    "language": "python",
+    "code": "from collections import deque\n\nqueue = deque()\nqueue.append(\"Asha\")\nqueue.append(\"Ravi\")\nqueue.append(\"Meena\")\nprint(queue.popleft())\nqueue.append(\"John\")\nprint(queue.popleft())\nprint(list(queue))",
+    "expected_output": "Asha\nRavi\n['Meena', 'John']",
+    "hints": [
+      "`popleft()` takes the person who has waited longest.",
+      "John joins at the back."
+    ]
+  },
+  {
+    "id": "m3-fix-queue",
+    "type": "debugging",
+    "version": 1,
+    "title": "Debug: the last person is served first",
+    "prompt": "The canteen should serve students in the order they arrived: Asha, then Ravi, then Meena. This program serves Meena first. Fix it.",
+    "language": "python",
+    "starter_code": "from collections import deque\n\nqueue = deque([\"Asha\", \"Ravi\", \"Meena\"])\nwhile queue:\n    student = queue.pop()\n    print(\"Serving\", student)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Serves in arrival order",
+        "stdin": "",
+        "expected": {
+          "stdout": "Serving Asha\nServing Ravi\nServing Meena"
+        },
+        "compare": "trimmed"
+      }
+    ],
+    "hints": [
+      "`pop()` takes from the right end of a deque, the end where people join.",
+      "A queue serves from the front: `popleft()`."
+    ]
+  },
+  {
+    "id": "m3-fill-parentheses",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Fill in: brackets with a stack",
+    "prompt": "Complete Valid Parentheses. Opening brackets are pushed. A closing bracket must match the most recent unmatched opening one. At the end, nothing may be left open.",
+    "template": "def is_valid(s):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for ch in s:\n        if ch in pairs:\n            if not stack or stack.{{take}}() != pairs[ch]:\n                return False\n        else:\n            stack.{{push}}(ch)\n    return {{end}}",
+    "blanks": [
+      {
+        "id": "take",
+        "accepted": [
+          "pop"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "push",
+        "accepted": [
+          "append"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "end",
+        "accepted": [
+          "len(stack) == 0",
+          "len(stack)==0",
+          "not stack",
+          "stack == []",
+          "stack==[]"
+        ],
+        "case_sensitive": true
+      }
+    ],
+    "hints": [
+      "Opening brackets go on top of the stack.",
+      "A closing bracket takes the top one off and compares.",
+      "The string is valid only if the stack ends empty."
+    ]
+  },
+  {
+    "id": "m3-valid-parentheses",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Valid Parentheses",
+    "prompt": "**Valid Parentheses** (LeetCode 20). `s` contains only the characters `()[]{}`. Write `is_valid(s)`: return `True` if every bracket is closed by the same type of bracket, in the right order.\n\n```\nis_valid(\"()\")      ->  True\nis_valid(\"()[]{}\")  ->  True\nis_valid(\"(]\")      ->  False\nis_valid(\"([)]\")    ->  False\nis_valid(\"{[]}\")    ->  True\n```\n\nBrute force keeps deleting `()`, `[]` and `{}` pairs until nothing changes: O(n²). A stack does it in one pass: O(n).",
+    "language": "python",
+    "starter_code": "def is_valid(s):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    # push opening brackets; a closing bracket must match the top\n    return False\n\n\nfor s in [\"()\", \"()[]{}\", \"(]\", \"([)]\", \"{[]}\"]:\n    print(is_valid(s))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The five examples",
+        "stdin": "",
+        "expected": {
+          "stdout": "True\nTrue\nFalse\nFalse\nTrue"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Left open, or closed too soon",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert is_valid(\"(\") is False, \"an opening bracket was never closed\"\nassert is_valid(\")\") is False, \"a closing bracket with nothing open\"\nassert is_valid(\"((\") is False\nassert is_valid(\"(){}}{\") is False\nassert is_valid(\"{[()()]}\") is True"
+      }
+    ],
+    "hints": [
+      "For each character: if it is an opening bracket, `stack.append(ch)`.",
+      "If it is a closing bracket and the stack is empty, or `stack.pop()` is not its partner, return `False`.",
+      "After the loop, return `len(stack) == 0`: anything left was never closed."
+    ]
+  },
+  {
+    "id": "m3-queue-stacks",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Queue using Stacks",
+    "prompt": "**Implement Queue using Stacks** (LeetCode 232). Build a first-in, first-out queue from two lists used only as stacks (`append`, `pop`, `[-1]`, `len`).\n\n- `push(x)` adds `x` to the back.\n- `pop()` removes and returns the front item.\n- `peek()` returns the front item.\n- `empty()` returns `True` if the queue is empty.\n\nPush onto `inbox`. When you need the front and `outbox` is empty, pop everything from `inbox` onto `outbox`: that reverses the order, so the oldest item ends up on top.",
+    "language": "python",
+    "starter_code": "class MyQueue:\n    def __init__(self):\n        self.inbox = []    # new items are pushed here\n        self.outbox = []   # items leave from the top of this one\n\n    def push(self, x):\n        pass\n\n    def pop(self):\n        pass\n\n    def peek(self):\n        pass\n\n    def empty(self):\n        pass\n\n\nq = MyQueue()\nq.push(1)\nq.push(2)\nprint(q.peek())\nprint(q.pop())\nprint(q.empty())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example",
+        "stdin": "",
+        "expected": {
+          "stdout": "1\n1\nFalse"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Mixed pushes and pops",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "q = MyQueue()\nassert q.empty() is True\nfor x in [5, 6, 7]:\n    q.push(x)\nassert q.pop() == 5\nq.push(8)\nassert q.peek() == 6\nassert [q.pop(), q.pop(), q.pop()] == [6, 7, 8], \"items must leave in the order they arrived\"\nassert q.empty() is True"
+      }
+    ],
+    "hints": [
+      "`push`: just `self.inbox.append(x)`.",
+      "Write a helper idea for `peek`: if `outbox` is empty, move every item: `self.outbox.append(self.inbox.pop())` in a loop. Then the front is `self.outbox[-1]`.",
+      "`pop` does the same move, then returns `self.outbox.pop()`. `empty` is true when both lists are empty."
+    ]
+  },
+  {
+    "id": "m3-min-stack",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Going further: Min Stack",
+    "prompt": "**Min Stack** (LeetCode 155). Build a stack that can also tell you its smallest item, with every method in O(1):\n\n- `push(val)`, `pop()` and `top()` work like a normal stack.\n- `getMin()` returns the smallest item currently in the stack.\n\nCalling `min()` on the whole list is O(n). Instead, store each item **together with the smallest value so far**: push `(val, smallest)` pairs. One test pushes 100,000 items.",
+    "language": "python",
+    "starter_code": "class MinStack:\n    def __init__(self):\n        self.items = []    # each item is a pair: (value, smallest so far)\n\n    def push(self, val):\n        pass\n\n    def pop(self):\n        pass\n\n    def top(self):\n        pass\n\n    def getMin(self):\n        pass\n\n\ns = MinStack()\ns.push(-2)\ns.push(0)\ns.push(-3)\nprint(s.getMin())\ns.pop()\nprint(s.top())\nprint(s.getMin())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example",
+        "stdin": "",
+        "expected": {
+          "stdout": "-3\n0\n-2"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Minimum after pops",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "s = MinStack()\ns.push(5)\ns.push(3)\ns.push(7)\ns.push(3)\nassert s.getMin() == 3\ns.pop()\nassert s.getMin() == 3, \"another 3 is still in the stack\"\ns.pop()\ns.pop()\nassert s.getMin() == 5\nassert s.top() == 5"
+      },
+      {
+        "id": "t3",
+        "name": "Fast with 100,000 items",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "timeout_ms": 10000,
+        "check": "s = MinStack()\nfor v in range(100000, 0, -1):\n    s.push(v)\n    assert s.getMin() == v\nfor v in range(1, 100000):\n    s.pop()\n    assert s.getMin() == v + 1"
+      }
+    ],
+    "hints": [
+      "When the stack is empty, the smallest so far is just `val`. Otherwise it is `min(val, self.items[-1][1])`.",
+      "`push` appends `(val, smallest)`. `top` is `self.items[-1][0]` and `getMin` is `self.items[-1][1]`.",
+      "`pop` removes the top pair; the pair below it already knows the smallest value without it."
+    ]
+  },
+  {
+    "id": "m3-check-which",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: which structure?",
+    "prompt": "You must check that HTML tags are nested correctly: `<b><i></i></b>` is fine, `<b><i></b></i>` is not. Which structure fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A stack",
+        "explanation": "Right: each closing tag must match the most recently opened one, just like brackets."
+      },
+      {
+        "id": "b",
+        "text": "A queue",
+        "explanation": "A queue would match a closing tag with the oldest open tag."
+      },
+      {
+        "id": "c",
+        "text": "A set",
+        "explanation": "A set forgets the order the tags were opened in."
+      },
+      {
+        "id": "d",
+        "text": "A sorted list",
+        "explanation": "Sorting destroys the nesting order."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m3-check-pop0",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: why deque?",
+    "prompt": "Why do we use `collections.deque` for a queue instead of a list with `pop(0)`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`list.pop(0)` shifts every other item one place left, so it is O(n). `deque.popleft()` is O(1).",
+        "explanation": "Right. For a long queue, the list version gets slower and slower."
+      },
+      {
+        "id": "b",
+        "text": "A list cannot hold more than 1,000 items.",
+        "explanation": "Lists can be very large."
+      },
+      {
+        "id": "c",
+        "text": "`list.pop(0)` removes the last item.",
+        "explanation": "`pop(0)` removes the first item; it is just slow."
+      },
+      {
+        "id": "d",
+        "text": "There is no difference.",
+        "explanation": "There is: O(n) against O(1) for each removal."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m3-check-predict",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Checkpoint: what is left open?",
+    "prompt": "What does this program print?",
+    "language": "python",
+    "code": "stack = []\nfor ch in \"(()(\":\n    if ch == \"(\":\n        stack.append(ch)\n    else:\n        stack.pop()\nprint(len(stack))",
+    "expected_output": "2",
+    "hints": [
+      "Push for `(`, pop for `)`. Follow the four characters one by one."
+    ]
+  }
+]

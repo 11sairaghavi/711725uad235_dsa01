@@ -1,0 +1,183 @@
+{
+  "description": "A queue built from two stacks. 1, 2 and 3 are pushed onto inbox. To pop, inbox is poured onto outbox one item at a time, which reverses the order, so 1 is on top and comes out first. 4 is pushed onto inbox. The next pops take 2 and 3 straight from outbox; only when outbox is empty is 4 poured across.",
+  "structures": [
+    {
+      "id": "inbox",
+      "kind": "stack",
+      "label": "inbox"
+    },
+    {
+      "id": "outbox",
+      "kind": "stack",
+      "label": "outbox"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "push 1, 2, 3: they go onto inbox.",
+      "state": {
+        "inbox": {
+          "kind": "stack",
+          "items": [
+            1,
+            2,
+            3
+          ]
+        },
+        "outbox": {
+          "kind": "stack",
+          "items": []
+        }
+      },
+      "highlight": [
+        "inbox/0",
+        "inbox/1",
+        "inbox/2"
+      ]
+    },
+    {
+      "caption": "pop: outbox is empty, so pour. Move 3.",
+      "state": {
+        "inbox": {
+          "kind": "stack",
+          "items": [
+            1,
+            2
+          ]
+        },
+        "outbox": {
+          "kind": "stack",
+          "items": [
+            3
+          ]
+        }
+      },
+      "highlight": [
+        "outbox/0"
+      ]
+    },
+    {
+      "caption": "Move 2.",
+      "state": {
+        "inbox": {
+          "kind": "stack",
+          "items": [
+            1
+          ]
+        },
+        "outbox": {
+          "kind": "stack",
+          "items": [
+            3,
+            2
+          ]
+        }
+      },
+      "highlight": [
+        "outbox/1"
+      ]
+    },
+    {
+      "caption": "Move 1. The order is reversed: the oldest item, 1, is on top.",
+      "state": {
+        "inbox": {
+          "kind": "stack",
+          "items": []
+        },
+        "outbox": {
+          "kind": "stack",
+          "items": [
+            3,
+            2,
+            1
+          ]
+        }
+      },
+      "highlight": [
+        "outbox/2"
+      ]
+    },
+    {
+      "caption": "Pop the top of outbox: 1. First in, first out.",
+      "state": {
+        "inbox": {
+          "kind": "stack",
+          "items": []
+        },
+        "outbox": {
+          "kind": "stack",
+          "items": [
+            3,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "caption": "push 4: it goes onto inbox.",
+      "state": {
+        "inbox": {
+          "kind": "stack",
+          "items": [
+            4
+          ]
+        },
+        "outbox": {
+          "kind": "stack",
+          "items": [
+            3,
+            2
+          ]
+        }
+      },
+      "highlight": [
+        "inbox/0"
+      ]
+    },
+    {
+      "caption": "pop: outbox is not empty, so no pouring. Take 2.",
+      "state": {
+        "inbox": {
+          "kind": "stack",
+          "items": [
+            4
+          ]
+        },
+        "outbox": {
+          "kind": "stack",
+          "items": [
+            3
+          ]
+        }
+      }
+    },
+    {
+      "caption": "pop: take 3.",
+      "state": {
+        "inbox": {
+          "kind": "stack",
+          "items": [
+            4
+          ]
+        },
+        "outbox": {
+          "kind": "stack",
+          "items": []
+        }
+      }
+    },
+    {
+      "caption": "pop: outbox is empty, so pour 4 across and take it. Each item moved once: amortised O(1).",
+      "state": {
+        "inbox": {
+          "kind": "stack",
+          "items": []
+        },
+        "outbox": {
+          "kind": "stack",
+          "items": []
+        }
+      }
+    }
+  ]
+}

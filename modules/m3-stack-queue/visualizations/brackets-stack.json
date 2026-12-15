@@ -1,0 +1,98 @@
+{
+  "description": "Checking the string {[()]} with a stack. The three opening brackets are pushed in turn. Each closing bracket pops the top of the stack, and it is always the matching opener. The stack ends empty, so the string is valid.",
+  "structures": [
+    {
+      "id": "s",
+      "kind": "stack",
+      "label": "Open brackets"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Read {: an opening bracket, push it.",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": [
+            "{"
+          ]
+        }
+      },
+      "highlight": [
+        "s/0"
+      ]
+    },
+    {
+      "caption": "Read [: push it.",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": [
+            "{",
+            "["
+          ]
+        }
+      },
+      "highlight": [
+        "s/1"
+      ]
+    },
+    {
+      "caption": "Read (: push it.",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": [
+            "{",
+            "[",
+            "("
+          ]
+        }
+      },
+      "highlight": [
+        "s/2"
+      ]
+    },
+    {
+      "caption": "Read ): pop the top. It is (, a match.",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": [
+            "{",
+            "["
+          ]
+        }
+      }
+    },
+    {
+      "caption": "Read ]: pop the top. It is [, a match.",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": [
+            "{"
+          ]
+        }
+      }
+    },
+    {
+      "caption": "Read }: pop the top. It is {, a match.",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": []
+        }
+      }
+    },
+    {
+      "caption": "End of the string and the stack is empty: valid.",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": []
+        }
+      }
+    }
+  ]
+}

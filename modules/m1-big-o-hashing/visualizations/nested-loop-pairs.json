@@ -1,0 +1,136 @@
+{
+  "description": "Brute-force Contains Duplicate on [4, 1, 7, 1]. Pointer i fixes one item and pointer j tries every later item. It compares 4 with 1, 7 and 1, then 1 with 7, then 1 with 1, where it finds the duplicate after 5 comparisons. A list of n items can need about n²/2 comparisons: O(n²).",
+  "structures": [
+    {
+      "id": "nums",
+      "kind": "array",
+      "label": "nums"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Comparison 1: i = 0, j = 1. 4 and 1 differ.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            4,
+            1,
+            7,
+            1
+          ],
+          "pointers": {
+            "i": 0,
+            "j": 1
+          }
+        }
+      },
+      "highlight": [
+        "nums/0",
+        "nums/1"
+      ]
+    },
+    {
+      "caption": "Comparison 2: i = 0, j = 2. 4 and 7 differ.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            4,
+            1,
+            7,
+            1
+          ],
+          "pointers": {
+            "i": 0,
+            "j": 2
+          }
+        }
+      },
+      "highlight": [
+        "nums/0",
+        "nums/2"
+      ]
+    },
+    {
+      "caption": "Comparison 3: i = 0, j = 3. 4 and 1 differ. Every pair with 4 is done.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            4,
+            1,
+            7,
+            1
+          ],
+          "pointers": {
+            "i": 0,
+            "j": 3
+          }
+        }
+      },
+      "highlight": [
+        "nums/0",
+        "nums/3"
+      ]
+    },
+    {
+      "caption": "Comparison 4: i = 1, j = 2. 1 and 7 differ.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            4,
+            1,
+            7,
+            1
+          ],
+          "pointers": {
+            "i": 1,
+            "j": 2
+          }
+        }
+      },
+      "highlight": [
+        "nums/1",
+        "nums/2"
+      ]
+    },
+    {
+      "caption": "Comparison 5: i = 1, j = 3. 1 and 1 are equal: a duplicate.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            4,
+            1,
+            7,
+            1
+          ],
+          "pointers": {
+            "i": 1,
+            "j": 3
+          }
+        }
+      },
+      "highlight": [
+        "nums/1",
+        "nums/3"
+      ]
+    },
+    {
+      "caption": "For n items the loops can make n(n-1)/2 comparisons: 6 for 4 items, about 20 billion for 200,000. That is O(n²).",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            4,
+            1,
+            7,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

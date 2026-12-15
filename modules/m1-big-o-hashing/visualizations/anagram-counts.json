@@ -1,0 +1,280 @@
+{
+  "description": "Checking that tab and bat are anagrams. Counting the letters of tab gives t 1, a 1, b 1. Then each letter of bat takes one away: b, a and t all drop to 0. Every count ends at zero, so they are anagrams.",
+  "structures": [
+    {
+      "id": "s",
+      "kind": "array",
+      "label": "s = tab"
+    },
+    {
+      "id": "t",
+      "kind": "array",
+      "label": "t = bat"
+    },
+    {
+      "id": "counts",
+      "kind": "hash-map",
+      "label": "counts"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Count s. t: counts[t] becomes 1.",
+      "state": {
+        "s": {
+          "kind": "array",
+          "items": [
+            "t",
+            "a",
+            "b"
+          ],
+          "pointers": {
+            "i": 0
+          }
+        },
+        "t": {
+          "kind": "array",
+          "items": [
+            "b",
+            "a",
+            "t"
+          ]
+        },
+        "counts": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "t",
+              "value": 1
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "s/0",
+        "counts/t"
+      ]
+    },
+    {
+      "caption": "a: counts[a] becomes 1.",
+      "state": {
+        "s": {
+          "kind": "array",
+          "items": [
+            "t",
+            "a",
+            "b"
+          ],
+          "pointers": {
+            "i": 1
+          }
+        },
+        "t": {
+          "kind": "array",
+          "items": [
+            "b",
+            "a",
+            "t"
+          ]
+        },
+        "counts": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "t",
+              "value": 1
+            },
+            {
+              "key": "a",
+              "value": 1
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "s/1",
+        "counts/a"
+      ]
+    },
+    {
+      "caption": "b: counts[b] becomes 1.",
+      "state": {
+        "s": {
+          "kind": "array",
+          "items": [
+            "t",
+            "a",
+            "b"
+          ],
+          "pointers": {
+            "i": 2
+          }
+        },
+        "t": {
+          "kind": "array",
+          "items": [
+            "b",
+            "a",
+            "t"
+          ]
+        },
+        "counts": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "t",
+              "value": 1
+            },
+            {
+              "key": "a",
+              "value": 1
+            },
+            {
+              "key": "b",
+              "value": 1
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "s/2",
+        "counts/b"
+      ]
+    },
+    {
+      "caption": "Now take away for t. b: counts[b] drops to 0.",
+      "state": {
+        "s": {
+          "kind": "array",
+          "items": [
+            "t",
+            "a",
+            "b"
+          ]
+        },
+        "t": {
+          "kind": "array",
+          "items": [
+            "b",
+            "a",
+            "t"
+          ],
+          "pointers": {
+            "j": 0
+          }
+        },
+        "counts": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "t",
+              "value": 1
+            },
+            {
+              "key": "a",
+              "value": 1
+            },
+            {
+              "key": "b",
+              "value": 0
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "t/0",
+        "counts/b"
+      ]
+    },
+    {
+      "caption": "a: counts[a] drops to 0.",
+      "state": {
+        "s": {
+          "kind": "array",
+          "items": [
+            "t",
+            "a",
+            "b"
+          ]
+        },
+        "t": {
+          "kind": "array",
+          "items": [
+            "b",
+            "a",
+            "t"
+          ],
+          "pointers": {
+            "j": 1
+          }
+        },
+        "counts": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "t",
+              "value": 1
+            },
+            {
+              "key": "a",
+              "value": 0
+            },
+            {
+              "key": "b",
+              "value": 0
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "t/1",
+        "counts/a"
+      ]
+    },
+    {
+      "caption": "t: counts[t] drops to 0. Nothing went below zero and the lengths match: anagrams. Two passes: O(n).",
+      "state": {
+        "s": {
+          "kind": "array",
+          "items": [
+            "t",
+            "a",
+            "b"
+          ]
+        },
+        "t": {
+          "kind": "array",
+          "items": [
+            "b",
+            "a",
+            "t"
+          ],
+          "pointers": {
+            "j": 2
+          }
+        },
+        "counts": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "t",
+              "value": 0
+            },
+            {
+              "key": "a",
+              "value": 0
+            },
+            {
+              "key": "b",
+              "value": 0
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "t/2",
+        "counts/t"
+      ]
+    }
+  ]
+}

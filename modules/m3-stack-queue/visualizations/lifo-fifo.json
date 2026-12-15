@@ -1,0 +1,118 @@
+{
+  "description": "The same three values, 1, 2 and 3, go into a stack and into a queue. Taking one out, the stack gives back 3, the last one in, and the queue gives back 1, the first one in.",
+  "structures": [
+    {
+      "id": "s",
+      "kind": "stack",
+      "label": "Stack: a list"
+    },
+    {
+      "id": "q",
+      "kind": "queue",
+      "label": "Queue: a deque"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Both start empty.",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": []
+        },
+        "q": {
+          "kind": "queue",
+          "items": []
+        }
+      }
+    },
+    {
+      "caption": "Add 1 to both: stack.append(1) and queue.append(1).",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": [
+            1
+          ]
+        },
+        "q": {
+          "kind": "queue",
+          "items": [
+            1
+          ]
+        }
+      },
+      "highlight": [
+        "s/0",
+        "q/0"
+      ]
+    },
+    {
+      "caption": "Add 2 to both.",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": [
+            1,
+            2
+          ]
+        },
+        "q": {
+          "kind": "queue",
+          "items": [
+            1,
+            2
+          ]
+        }
+      },
+      "highlight": [
+        "s/1",
+        "q/1"
+      ]
+    },
+    {
+      "caption": "Add 3 to both.",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": [
+            1,
+            2,
+            3
+          ]
+        },
+        "q": {
+          "kind": "queue",
+          "items": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "highlight": [
+        "s/2",
+        "q/2"
+      ]
+    },
+    {
+      "caption": "Take one out. stack.pop() gives 3, the last in. queue.popleft() gives 1, the first in.",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": [
+            1,
+            2
+          ]
+        },
+        "q": {
+          "kind": "queue",
+          "items": [
+            2,
+            3
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "description": "One-pass Two Sum on [3, 8, 4, 6] with target 10. The pointer i moves along the list, and a dict called seen remembers each number and its index. At i = 3 the number 6 needs 4, which is already in seen, so the answer is [2, 3].",
+  "structures": [
+    {
+      "id": "nums",
+      "kind": "array",
+      "label": "nums (target 10)"
+    },
+    {
+      "id": "seen",
+      "kind": "hash-map",
+      "label": "seen: number to index"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Start: seen is empty.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            3,
+            8,
+            4,
+            6
+          ],
+          "pointers": {
+            "i": 0
+          }
+        },
+        "seen": {
+          "kind": "hash-map",
+          "entries": []
+        }
+      }
+    },
+    {
+      "caption": "i = 0: num is 3, need is 10 - 3 = 7. 7 is not in seen, so store 3 → 0.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            3,
+            8,
+            4,
+            6
+          ],
+          "pointers": {
+            "i": 0
+          }
+        },
+        "seen": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": 3,
+              "value": 0
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "nums/0",
+        "seen/3"
+      ]
+    },
+    {
+      "caption": "i = 1: num is 8, need is 2. Not in seen, so store 8 → 1.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            3,
+            8,
+            4,
+            6
+          ],
+          "pointers": {
+            "i": 1
+          }
+        },
+        "seen": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": 3,
+              "value": 0
+            },
+            {
+              "key": 8,
+              "value": 1
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "nums/1",
+        "seen/8"
+      ]
+    },
+    {
+      "caption": "i = 2: num is 4, need is 6. Not in seen, so store 4 → 2.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            3,
+            8,
+            4,
+            6
+          ],
+          "pointers": {
+            "i": 2
+          }
+        },
+        "seen": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": 3,
+              "value": 0
+            },
+            {
+              "key": 8,
+              "value": 1
+            },
+            {
+              "key": 4,
+              "value": 2
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "nums/2",
+        "seen/4"
+      ]
+    },
+    {
+      "caption": "i = 3: num is 6, need is 4, and 4 IS in seen at index 2. Return [2, 3]. One pass, O(n).",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            3,
+            8,
+            4,
+            6
+          ],
+          "pointers": {
+            "i": 3
+          }
+        },
+        "seen": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": 3,
+              "value": 0
+            },
+            {
+              "key": 8,
+              "value": 1
+            },
+            {
+              "key": 4,
+              "value": 2
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "nums/3",
+        "seen/4"
+      ]
+    }
+  ]
+}

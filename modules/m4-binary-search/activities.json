@@ -1,0 +1,395 @@
+[
+  {
+    "id": "m4-needs-sorted",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "What binary search needs",
+    "prompt": "Binary search looks at the middle item and throws away half of the list. What must be true of the list for that to work?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It must be sorted",
+        "explanation": "Right: only then does \"the middle is too small\" tell you the target is to the right."
+      },
+      {
+        "id": "b",
+        "text": "It must have an even number of items",
+        "explanation": "Any length works; `mid = (low + high) // 2` handles odd and even."
+      },
+      {
+        "id": "c",
+        "text": "It must hold no more than 1,000 items",
+        "explanation": "Binary search shines on huge lists."
+      },
+      {
+        "id": "d",
+        "text": "Its items must all be different",
+        "explanation": "Duplicates are fine; you still find one of them."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m4-log-steps",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "How many halvings?",
+    "prompt": "A sorted list has 1,000,000 items. Each look at the middle halves what is left. About how many looks does binary search need, at most?",
+    "options": [
+      {
+        "id": "a",
+        "text": "About 20",
+        "explanation": "Right: 2²⁰ is about a million, so twenty halvings get you down to one item."
+      },
+      {
+        "id": "b",
+        "text": "About 1,000",
+        "explanation": "Halving shrinks the list much faster than that."
+      },
+      {
+        "id": "c",
+        "text": "About 500,000",
+        "explanation": "That is how many a linear search needs on average."
+      },
+      {
+        "id": "d",
+        "text": "Exactly 1",
+        "explanation": "Only if you are very lucky."
+      }
+    ],
+    "correct_option": "a",
+    "hints": [
+      "1,000,000 → 500,000 → 250,000 → … How many times can you halve before 1 is left?"
+    ]
+  },
+  {
+    "id": "m4-predict-mids",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: where does it look?",
+    "prompt": "This binary search prints each `mid` it tries. What does the program print? Write each value on its own line.",
+    "language": "python",
+    "code": "nums = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]\ntarget = 23\nlow, high = 0, len(nums) - 1\nwhile low <= high:\n    mid = (low + high) // 2\n    print(mid)\n    if nums[mid] == target:\n        print(\"found at\", mid)\n        break\n    if nums[mid] < target:\n        low = mid + 1\n    else:\n        high = mid - 1",
+    "expected_output": "4\n7\n5\nfound at 5",
+    "hints": [
+      "First: low = 0, high = 9, so mid = 4 and nums[4] is 16, too small.",
+      "Then low = 5, high = 9, so mid = 7 and nums[7] is 56, too big."
+    ]
+  },
+  {
+    "id": "m4-order-binary-search",
+    "type": "ordering",
+    "version": 1,
+    "title": "Order: iterative binary search",
+    "prompt": "Put the lines in order to make an iterative binary search that returns the index of `target`, or `-1`.",
+    "items": [
+      {
+        "id": "i7",
+        "text": "        if nums[mid] < target:"
+      },
+      {
+        "id": "i11",
+        "text": "    return -1"
+      },
+      {
+        "id": "i9",
+        "text": "        else:"
+      },
+      {
+        "id": "i6",
+        "text": "            return mid"
+      },
+      {
+        "id": "i8",
+        "text": "            low = mid + 1"
+      },
+      {
+        "id": "i1",
+        "text": "def search(nums, target):"
+      },
+      {
+        "id": "i5",
+        "text": "        if nums[mid] == target:"
+      },
+      {
+        "id": "i4",
+        "text": "        mid = (low + high) // 2"
+      },
+      {
+        "id": "i3",
+        "text": "    while low <= high:"
+      },
+      {
+        "id": "i10",
+        "text": "            high = mid - 1"
+      },
+      {
+        "id": "i2",
+        "text": "    low, high = 0, len(nums) - 1"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8",
+      "i9",
+      "i10",
+      "i11"
+    ],
+    "language": "python",
+    "hints": [
+      "Set up `low` and `high` before the loop; `return -1` comes after it.",
+      "Too small means the target is to the right: move `low` past `mid`."
+    ]
+  },
+  {
+    "id": "m4-binary-search",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Binary Search",
+    "prompt": "**Binary Search** (LeetCode 704). `nums` is sorted from smallest to largest. Write `search(nums, target)`: return the index of `target`, or `-1` if it is not there.\n\n```\nsearch([-1, 0, 3, 5, 9, 12], 9)  ->  4\nsearch([-1, 0, 3, 5, 9, 12], 2)  ->  -1\n```\n\nA loop that checks every item is O(n). Binary search is O(log n). One test counts how many items your code reads in a list of 1,000,000: binary search needs at most about 40 per search.",
+    "language": "python",
+    "starter_code": "def search(nums, target):\n    low, high = 0, len(nums) - 1\n    # halve the range until you find target or the range is empty\n    return -1\n\n\nprint(search([-1, 0, 3, 5, 9, 12], 9))\nprint(search([-1, 0, 3, 5, 9, 12], 2))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The two examples",
+        "stdin": "",
+        "expected": {
+          "stdout": "4\n-1"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Edges of the list",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert search([5], 5) == 0, \"a one-item list\"\nassert search([5], 3) == -1\nassert search([], 3) == -1, \"an empty list\"\nassert search([1, 3, 5, 7], 1) == 0, \"the first item\"\nassert search([1, 3, 5, 7], 7) == 3, \"the last item\"\nassert search([1, 3, 5, 7], 8) == -1, \"bigger than everything\""
+      },
+      {
+        "id": "t3",
+        "name": "Reads about 40 items, not 1,000,000",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "timeout_ms": 10000,
+        "check": "class Counted(list):\n    reads = 0\n    def __getitem__(self, i):\n        Counted.reads += 1\n        return list.__getitem__(self, i)\n    def __iter__(self):\n        Counted.reads += len(self)\n        return list.__iter__(self)\n    def __contains__(self, x):\n        Counted.reads += len(self)\n        return list.__contains__(self, x)\n    def index(self, *args):\n        Counted.reads += len(self)\n        return list.index(self, *args)\n\ndata = Counted(range(0, 2000000, 2))\nassert search(data, 1999998) == 999999\nassert search(data, 7) == -1\nassert Counted.reads <= 100, \"your code read \" + str(Counted.reads) + \" items in two searches of 1,000,000; binary search needs at most about 40 each\""
+      }
+    ],
+    "hints": [
+      "Loop `while low <= high:` and work out `mid = (low + high) // 2`.",
+      "If `nums[mid]` is the target, return `mid`. If it is too small, `low = mid + 1`. Otherwise `high = mid - 1`.",
+      "When the loop ends, the range is empty: return `-1`."
+    ]
+  },
+  {
+    "id": "m4-fix-binary-search",
+    "type": "debugging",
+    "version": 1,
+    "title": "Debug: the last item is never found",
+    "prompt": "This binary search cannot find `7` in `[1, 3, 5, 7]`, and prints `-1` instead of `3`. Fix it.",
+    "language": "python",
+    "starter_code": "def search(nums, target):\n    low, high = 0, len(nums) - 1\n    while low < high:\n        mid = (low + high) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\n\n\nprint(search([1, 3, 5, 7], 7))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints 3",
+        "stdin": "",
+        "expected": {
+          "stdout": "3"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Other searches",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert search([4], 4) == 0, \"a one-item list\"\nassert search([1, 3, 5, 7], 1) == 0\nassert search([1, 3, 5, 7], 4) == -1"
+      }
+    ],
+    "hints": [
+      "Trace it: after two steps `low` and `high` are both 3. Does the loop look at index 3?",
+      "When `low == high` there is still one item left to check. The loop condition should be `low <= high`."
+    ]
+  },
+  {
+    "id": "m4-first-bad",
+    "type": "code-editor",
+    "version": 1,
+    "title": "First Bad Version",
+    "prompt": "**First Bad Version** (LeetCode 278). Versions `1` to `n` of an app were released. One version broke something, and every version after it is broken too:\n\n```\nversion:  1     2     3     4    5\nbad?:     no    no    no    yes  yes\n```\n\n`is_bad_version(v)` is given. Write `first_bad_version(n)` that returns the first bad version, calling `is_bad_version` as few times as you can. One test has `n = 2,000,000,000` and allows 40 calls.",
+    "language": "python",
+    "starter_code": "FIRST_BAD = 4   # the tests change this\n\n\ndef is_bad_version(version):\n    # Given: True if this version is bad.\n    return version >= FIRST_BAD\n\n\ndef first_bad_version(n):\n    # Versions are numbered 1 to n. Return the first bad one.\n    return n\n\n\nprint(first_bad_version(5))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints 4",
+        "stdin": "",
+        "expected": {
+          "stdout": "4"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Small cases",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "FIRST_BAD = 1\nassert first_bad_version(1) == 1, \"one version, and it is bad\"\nFIRST_BAD = 2\nassert first_bad_version(2) == 2\nFIRST_BAD = 1\nassert first_bad_version(10) == 1, \"every version is bad\"\nFIRST_BAD = 10\nassert first_bad_version(10) == 10, \"only the last version is bad\""
+      },
+      {
+        "id": "t3",
+        "name": "Two billion versions, at most 40 checks",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "timeout_ms": 10000,
+        "check": "calls = 0\n\ndef is_bad_version(version):\n    global calls\n    calls += 1\n    return version >= 1234567890\n\nassert first_bad_version(2000000000) == 1234567890\nassert calls <= 40, \"is_bad_version was called \" + str(calls) + \" times\""
+      }
+    ],
+    "hints": [
+      "Search the range `low = 1`, `high = n`. You are looking for a **boundary**, not one exact value.",
+      "If `mid` is bad, the first bad one is `mid` or before it: `high = mid`. If not, it is after: `low = mid + 1`.",
+      "Loop `while low < high:`. When they meet, `low` is the first bad version."
+    ]
+  },
+  {
+    "id": "m4-search-insert",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Going further: Search Insert Position",
+    "prompt": "**Search Insert Position** (LeetCode 35). `nums` is sorted and has no duplicates. Write `search_insert(nums, target)`: return the index of `target` if it is there, or else the index where it **would be inserted** to keep the list sorted. Use O(log n).\n\n```\nsearch_insert([1, 3, 5, 6], 5)  ->  2\nsearch_insert([1, 3, 5, 6], 2)  ->  1\nsearch_insert([1, 3, 5, 6], 7)  ->  4\n```\n\nHere is the trick: when a normal binary search ends without finding the target, `low` is already the insert position.",
+    "language": "python",
+    "starter_code": "def search_insert(nums, target):\n    low, high = 0, len(nums) - 1\n    # binary search; if target is not found, what is low?\n    return 0\n\n\nprint(search_insert([1, 3, 5, 6], 5))\nprint(search_insert([1, 3, 5, 6], 2))\nprint(search_insert([1, 3, 5, 6], 7))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The three examples",
+        "stdin": "",
+        "expected": {
+          "stdout": "2\n1\n4"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Edges",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert search_insert([1, 3, 5, 6], 0) == 0, \"smaller than everything\"\nassert search_insert([], 4) == 0, \"an empty list\"\nassert search_insert([10], 10) == 0\nassert search_insert([10], 11) == 1"
+      },
+      {
+        "id": "t3",
+        "name": "Reads about 40 items, not 1,000,000",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "timeout_ms": 10000,
+        "check": "class Counted(list):\n    reads = 0\n    def __getitem__(self, i):\n        Counted.reads += 1\n        return list.__getitem__(self, i)\n    def __iter__(self):\n        Counted.reads += len(self)\n        return list.__iter__(self)\n    def __contains__(self, x):\n        Counted.reads += len(self)\n        return list.__contains__(self, x)\n    def index(self, *args):\n        Counted.reads += len(self)\n        return list.index(self, *args)\n\ndata = Counted(range(0, 2000000, 2))\nassert search_insert(data, 1000001) == 500001\nassert search_insert(data, 1999999) == 1000000\nassert Counted.reads <= 100, \"your code read \" + str(Counted.reads) + \" items in two searches of 1,000,000; binary search needs at most about 40 each\""
+      }
+    ],
+    "hints": [
+      "Write the normal binary search from Binary Search, returning `mid` when you find the target.",
+      "After the loop ends, return `low` instead of `-1`. Try it by hand on `[1, 3, 5, 6]` with target 2."
+    ]
+  },
+  {
+    "id": "m4-check-1024",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: count the looks",
+    "prompt": "A sorted list has 1,024 items. About how many middle items does binary search look at, at most?",
+    "options": [
+      {
+        "id": "a",
+        "text": "About 10 or 11",
+        "explanation": "Right: 1024 → 512 → … → 1 is 10 halvings, so 11 looks at most."
+      },
+      {
+        "id": "b",
+        "text": "About 512",
+        "explanation": "That is half the list, after just one halving."
+      },
+      {
+        "id": "c",
+        "text": "About 32",
+        "explanation": "32 × 32 is 1,024, but binary search halves; it does not take a square root."
+      },
+      {
+        "id": "d",
+        "text": "1,024",
+        "explanation": "That is linear search's worst case."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m4-check-clue",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: can binary search help?",
+    "prompt": "Which of these problems can binary search solve?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Find a roll number in a list sorted by roll number",
+        "explanation": "Right: sorted, and you are looking for a position."
+      },
+      {
+        "id": "b",
+        "text": "Find a name in an unsorted sign-up list",
+        "explanation": "Unsorted: halving tells you nothing. Use a set, or sort first."
+      },
+      {
+        "id": "c",
+        "text": "Check whether brackets are balanced",
+        "explanation": "That is a stack problem."
+      },
+      {
+        "id": "d",
+        "text": "Find the largest sum of 3 consecutive numbers",
+        "explanation": "That is a sliding window."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m4-check-insert",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Checkpoint: where does low end up?",
+    "prompt": "The target 4 is not in the list. What does this program print?",
+    "language": "python",
+    "code": "nums = [1, 3, 5, 7, 9]\ntarget = 4\nlow, high = 0, len(nums) - 1\nwhile low <= high:\n    mid = (low + high) // 2\n    if nums[mid] < target:\n        low = mid + 1\n    else:\n        high = mid - 1\nprint(low)",
+    "expected_output": "2",
+    "hints": [
+      "mid = 2 first: 5 is not less than 4, so high = 1.",
+      "Keep going until low passes high."
+    ]
+  }
+]

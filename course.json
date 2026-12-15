@@ -1,0 +1,140 @@
+{
+  "id": "dsa-six-patterns",
+  "title": "Data Structures and Algorithms: Six Patterns",
+  "description": "Six common problem-solving patterns, each watched step by step and then used on easy LeetCode problems: arrays and hashing, two pointers and sliding window, stack and queue, binary search, and recursion with trees and grid search. Brute force first, then the better way, then its Big-O.",
+  "subject": "Computer Science",
+  "language": "en",
+  "version": "1.0.0",
+  "kind": "modules",
+  "outcome": "Read an easy problem, name the pattern that fits from its clue words, solve it in Python first by brute force and then the better way, and state the Big-O of both.",
+  "skills": [
+    {
+      "id": "big-o",
+      "title": "I can read the Big-O of a function from its loops"
+    },
+    {
+      "id": "hashing",
+      "title": "I can use a dict or set to replace a nested loop"
+    },
+    {
+      "id": "two-pointers",
+      "title": "I can walk two pointers in from both ends of a list"
+    },
+    {
+      "id": "sliding-window",
+      "title": "I can slide a fixed-size window instead of re-adding every sum"
+    },
+    {
+      "id": "stack-queue",
+      "title": "I can use a stack for last in, first out and a queue for first in, first out"
+    },
+    {
+      "id": "binary-search",
+      "title": "I can halve a sorted search space with binary search"
+    },
+    {
+      "id": "recursion",
+      "title": "I can write a recursive function with a base case"
+    },
+    {
+      "id": "trees-grids",
+      "title": "I can find a tree's depth and flood-fill a grid with DFS or BFS"
+    },
+    {
+      "id": "recognise-pattern",
+      "title": "I can spot which pattern a problem needs from its clue words"
+    }
+  ],
+  "placement": {
+    "questions": [
+      {
+        "module": "m1-big-o-hashing",
+        "activity": "m1-predict-steps"
+      },
+      {
+        "module": "m1-big-o-hashing",
+        "activity": "m1-in-set"
+      },
+      {
+        "module": "m1-big-o-hashing",
+        "activity": "m1-order-two-sum"
+      },
+      {
+        "module": "m2-pointers-window",
+        "activity": "m2-predict-reverse"
+      },
+      {
+        "module": "m2-pointers-window",
+        "activity": "m2-window-clues"
+      },
+      {
+        "module": "m2-pointers-window",
+        "activity": "m2-fill-window"
+      },
+      {
+        "module": "m3-stack-queue",
+        "activity": "m3-predict-stack"
+      },
+      {
+        "module": "m3-stack-queue",
+        "activity": "m3-predict-queue"
+      },
+      {
+        "module": "m3-stack-queue",
+        "activity": "m3-fill-parentheses"
+      },
+      {
+        "module": "m4-binary-search",
+        "activity": "m4-predict-mids"
+      },
+      {
+        "module": "m4-binary-search",
+        "activity": "m4-log-steps"
+      },
+      {
+        "module": "m5-recursion-trees-grids",
+        "activity": "m5-predict-unwind"
+      },
+      {
+        "module": "m5-recursion-trees-grids",
+        "activity": "m5-match-tree-words"
+      },
+      {
+        "module": "m5-recursion-trees-grids",
+        "activity": "m5-fill-dfs"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "m1-big-o-hashing",
+      "path": "modules/m1-big-o-hashing",
+      "order": 1
+    },
+    {
+      "id": "m2-pointers-window",
+      "path": "modules/m2-pointers-window",
+      "order": 2
+    },
+    {
+      "id": "m3-stack-queue",
+      "path": "modules/m3-stack-queue",
+      "order": 3
+    },
+    {
+      "id": "m4-binary-search",
+      "path": "modules/m4-binary-search",
+      "order": 4
+    },
+    {
+      "id": "m5-recursion-trees-grids",
+      "path": "modules/m5-recursion-trees-grids",
+      "order": 5
+    },
+    {
+      "id": "m6-revision-lab",
+      "path": "modules/m6-revision-lab",
+      "order": 6
+    }
+  ]
+}

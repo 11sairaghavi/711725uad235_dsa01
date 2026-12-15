@@ -1,0 +1,275 @@
+{
+  "description": "The calls made by plain recursive climb_stairs(5), as a tree. ways(5) calls ways(4) and ways(3), and ways(4) calls ways(3) again, so the whole ways(3) subtree is worked out twice. With a memo, the second ways(3) is read from the dict and its subtree disappears.",
+  "structures": [
+    {
+      "id": "t",
+      "kind": "binary-tree",
+      "label": "Calls of ways(5)"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Without a memo: ways(5) calls ways(4) and ways(3); each call below splits again until ways(2) or ways(1).",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "w5",
+              "value": "ways(5)",
+              "left": "w4",
+              "right": "w3b"
+            },
+            {
+              "id": "w4",
+              "value": "ways(4)",
+              "left": "w3a",
+              "right": "w2b"
+            },
+            {
+              "id": "w3a",
+              "value": "ways(3)",
+              "left": "w2a",
+              "right": "w1a"
+            },
+            {
+              "id": "w2a",
+              "value": "ways(2)",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "w1a",
+              "value": "ways(1)",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "w2b",
+              "value": "ways(2)",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "w3b",
+              "value": "ways(3)",
+              "left": "w2c",
+              "right": "w1b"
+            },
+            {
+              "id": "w2c",
+              "value": "ways(2)",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "w1b",
+              "value": "ways(1)",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "w5"
+        }
+      },
+      "highlight": [
+        "t/w5"
+      ]
+    },
+    {
+      "caption": "ways(3) appears twice, and so does everything under it. The repeats grow fast: about O(2ⁿ) calls.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "w5",
+              "value": "ways(5)",
+              "left": "w4",
+              "right": "w3b"
+            },
+            {
+              "id": "w4",
+              "value": "ways(4)",
+              "left": "w3a",
+              "right": "w2b"
+            },
+            {
+              "id": "w3a",
+              "value": "ways(3)",
+              "left": "w2a",
+              "right": "w1a"
+            },
+            {
+              "id": "w2a",
+              "value": "ways(2)",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "w1a",
+              "value": "ways(1)",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "w2b",
+              "value": "ways(2)",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "w3b",
+              "value": "ways(3)",
+              "left": "w2c",
+              "right": "w1b"
+            },
+            {
+              "id": "w2c",
+              "value": "ways(2)",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "w1b",
+              "value": "ways(1)",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "w5"
+        }
+      },
+      "highlight": [
+        "t/w3a",
+        "t/w3b"
+      ]
+    },
+    {
+      "caption": "ways(2) is worked out three times.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "w5",
+              "value": "ways(5)",
+              "left": "w4",
+              "right": "w3b"
+            },
+            {
+              "id": "w4",
+              "value": "ways(4)",
+              "left": "w3a",
+              "right": "w2b"
+            },
+            {
+              "id": "w3a",
+              "value": "ways(3)",
+              "left": "w2a",
+              "right": "w1a"
+            },
+            {
+              "id": "w2a",
+              "value": "ways(2)",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "w1a",
+              "value": "ways(1)",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "w2b",
+              "value": "ways(2)",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "w3b",
+              "value": "ways(3)",
+              "left": "w2c",
+              "right": "w1b"
+            },
+            {
+              "id": "w2c",
+              "value": "ways(2)",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "w1b",
+              "value": "ways(1)",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "w5"
+        }
+      },
+      "highlight": [
+        "t/w2a",
+        "t/w2b",
+        "t/w2c"
+      ]
+    },
+    {
+      "caption": "With a memo: the first ways(3) stores its answer. The second one reads it from the dict, and its subtree is never called. Each n is worked out once: O(n).",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "w5",
+              "value": "ways(5)",
+              "left": "w4",
+              "right": "w3b"
+            },
+            {
+              "id": "w4",
+              "value": "ways(4)",
+              "left": "w3a",
+              "right": "w2b"
+            },
+            {
+              "id": "w3a",
+              "value": "ways(3)",
+              "left": "w2a",
+              "right": "w1a"
+            },
+            {
+              "id": "w2a",
+              "value": "ways(2)",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "w1a",
+              "value": "ways(1)",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "w2b",
+              "value": "ways(2)",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "w3b",
+              "value": "ways(3) from memo",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "w5"
+        }
+      },
+      "highlight": [
+        "t/w3b"
+      ]
+    }
+  ]
+}

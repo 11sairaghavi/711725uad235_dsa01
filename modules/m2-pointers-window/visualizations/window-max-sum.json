@@ -1,0 +1,106 @@
+{
+  "description": "A window of size 3 slides along [2, 1, 5, 1, 3, 2]. The first window sum is 8. Each step adds the item entering on the right and drops the item leaving on the left, giving sums 7, 9 and 6. The best is 9, for the window 5, 1, 3.",
+  "structures": [
+    {
+      "id": "nums",
+      "kind": "array",
+      "label": "nums, window size k = 3"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "First window: 2 + 1 + 5 = 8. best = 8.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            2,
+            1,
+            5,
+            1,
+            3,
+            2
+          ],
+          "pointers": {
+            "start": 0,
+            "end": 2
+          }
+        }
+      },
+      "highlight": [
+        "nums/0",
+        "nums/1",
+        "nums/2"
+      ]
+    },
+    {
+      "caption": "Slide: add 1, drop 2. window = 8 + 1 - 2 = 7. best stays 8.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            2,
+            1,
+            5,
+            1,
+            3,
+            2
+          ],
+          "pointers": {
+            "start": 1,
+            "end": 3
+          }
+        }
+      },
+      "highlight": [
+        "nums/3"
+      ]
+    },
+    {
+      "caption": "Slide: add 3, drop 1. window = 7 + 3 - 1 = 9. best = 9.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            2,
+            1,
+            5,
+            1,
+            3,
+            2
+          ],
+          "pointers": {
+            "start": 2,
+            "end": 4
+          }
+        }
+      },
+      "highlight": [
+        "nums/4"
+      ]
+    },
+    {
+      "caption": "Slide: add 2, drop 5. window = 9 + 2 - 5 = 6. best stays 9. Done: one pass, O(n).",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            2,
+            1,
+            5,
+            1,
+            3,
+            2
+          ],
+          "pointers": {
+            "start": 3,
+            "end": 5
+          }
+        }
+      },
+      "highlight": [
+        "nums/5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,506 @@
+[
+  {
+    "id": "m5-base-case",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Why a base case?",
+    "prompt": "What happens when this function runs?\n\n```python\ndef countdown(n):\n    print(n)\n    countdown(n - 1)\n\ncountdown(3)\n```",
+    "options": [
+      {
+        "id": "a",
+        "text": "It prints 3, 2, 1 and stops",
+        "explanation": "Nothing tells it to stop at 1."
+      },
+      {
+        "id": "b",
+        "text": "It prints 3, 2, 1, 0, -1, … until Python stops it with a RecursionError",
+        "explanation": "Right: with no base case, every call makes another call, until the call stack is full."
+      },
+      {
+        "id": "c",
+        "text": "It prints only 3",
+        "explanation": "The function calls itself after printing, so it keeps going."
+      },
+      {
+        "id": "d",
+        "text": "It does not run at all",
+        "explanation": "It runs; it just never ends on its own."
+      }
+    ],
+    "correct_option": "b",
+    "hints": [
+      "Is there any `if` that stops the calls?"
+    ]
+  },
+  {
+    "id": "m5-predict-countdown",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: a countdown",
+    "prompt": "What does this program print? Write each value on its own line.",
+    "language": "python",
+    "code": "def countdown(n):\n    if n == 0:\n        print(\"go\")\n        return\n    print(n)\n    countdown(n - 1)\n\n\ncountdown(3)",
+    "expected_output": "3\n2\n1\ngo",
+    "hints": [
+      "`n == 0` is the base case: it prints `go` and stops."
+    ]
+  },
+  {
+    "id": "m5-predict-unwind",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: print on the way back",
+    "prompt": "This time the `print` comes **after** the recursive call. What does the program print?",
+    "language": "python",
+    "code": "def show(n):\n    if n == 0:\n        return\n    show(n - 1)\n    print(n)\n\n\nshow(3)",
+    "expected_output": "1\n2\n3",
+    "hints": [
+      "`show(3)` must wait for `show(2)` to finish before it prints, which waits for `show(1)` …",
+      "The deepest call prints first, as the call stack unwinds."
+    ]
+  },
+  {
+    "id": "m5-predict-fib",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: how many calls?",
+    "prompt": "This Fibonacci counts its own calls. What does the program print? Write each value on its own line.",
+    "language": "python",
+    "code": "calls = 0\n\n\ndef fib(n):\n    global calls\n    calls += 1\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\n\nprint(fib(5))\nprint(calls)",
+    "expected_output": "5\n15",
+    "hints": [
+      "fib: 0, 1, 1, 2, 3, 5, …",
+      "Draw the call tree for fib(5) and count every box, or count: calls(n) = 1 + calls(n - 1) + calls(n - 2), with calls(0) = calls(1) = 1."
+    ]
+  },
+  {
+    "id": "m5-match-tree-words",
+    "type": "matching",
+    "version": 1,
+    "title": "Tree words",
+    "prompt": "Match each tree word to what it means.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "root"
+      },
+      {
+        "id": "l2",
+        "text": "child"
+      },
+      {
+        "id": "l3",
+        "text": "leaf"
+      },
+      {
+        "id": "l4",
+        "text": "depth of a tree"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "the top node; it has no parent"
+      },
+      {
+        "id": "r3",
+        "text": "a node with no children"
+      },
+      {
+        "id": "r4",
+        "text": "the number of nodes on the longest path from the root down to a leaf"
+      },
+      {
+        "id": "r2",
+        "text": "a node directly below another node"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "m5-tree-depth",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Read a tree",
+    "prompt": "Look at this tree:\n\n```\n        1\n       / \\\n      2   3\n     /\n    4\n```\n\nWhat is its maximum depth, counting nodes from the root to the deepest leaf?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1",
+        "explanation": "That is just the root."
+      },
+      {
+        "id": "b",
+        "text": "2",
+        "explanation": "The path 1 → 3 has 2 nodes, but there is a longer one."
+      },
+      {
+        "id": "c",
+        "text": "3",
+        "explanation": "Right: the longest path is 1 → 2 → 4, which has 3 nodes."
+      },
+      {
+        "id": "d",
+        "text": "4",
+        "explanation": "There are 4 nodes in total, but they are not all on one path."
+      }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "m5-max-depth",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Maximum Depth of Binary Tree",
+    "prompt": "**Maximum Depth of Binary Tree** (LeetCode 104). Write `max_depth(root)`: the number of nodes on the longest path from the root down to a leaf. An empty tree (`None`) has depth 0.\n\n```\n    3\n   / \\\n  9   20         max_depth  ->  3\n     /  \\\n    15   7\n```\n\nThink recursively: the depth of a tree is 1 (for the root) plus the deeper of its two subtrees. Each node is visited once: O(n).",
+    "language": "python",
+    "starter_code": "class TreeNode:\n    def __init__(self, val, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\n\ndef max_depth(root):\n    # base case: an empty tree has depth 0\n    # otherwise: 1 + the bigger of the two subtrees' depths\n    return 0\n\n\nroot = TreeNode(3, TreeNode(9), TreeNode(20, TreeNode(15), TreeNode(7)))\nprint(max_depth(root))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example tree",
+        "stdin": "",
+        "expected": {
+          "stdout": "3"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Other trees",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert max_depth(None) == 0, \"an empty tree\"\nassert max_depth(TreeNode(1)) == 1, \"just a root\"\nassert max_depth(TreeNode(1, None, TreeNode(2))) == 2\nnode = None\nfor v in range(50):\n    node = TreeNode(v, node)\nassert max_depth(node) == 50, \"a long chain of left children\""
+      }
+    ],
+    "hints": [
+      "Base case: `if root is None: return 0`.",
+      "Ask each subtree the same question: `max_depth(root.left)` and `max_depth(root.right)`.",
+      "Return `1 + max(left_depth, right_depth)`."
+    ]
+  },
+  {
+    "id": "m5-fill-dfs",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Fill in: recursive flood fill",
+    "prompt": "Complete the recursive (DFS) flood fill. It stops at the edge of the grid and at cells that are not the old colour; otherwise it paints the cell and spreads to the four neighbours.",
+    "template": "def fill(image, r, c, old, new):\n    if r < 0 or r >= len(image) or c < 0 or c >= {{width}}:\n        return\n    if image[r][c] != {{old}}:\n        return\n    image[r][c] = {{new}}\n    fill(image, r + 1, c, old, new)\n    fill(image, r - 1, c, old, new)\n    fill(image, r, c + 1, old, new)\n    fill(image, r, c - 1, old, new)",
+    "blanks": [
+      {
+        "id": "width",
+        "accepted": [
+          "len(image[0])",
+          "len(image[r])"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "old",
+        "accepted": [
+          "old"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "new",
+        "accepted": [
+          "new"
+        ],
+        "case_sensitive": true
+      }
+    ],
+    "hints": [
+      "The number of columns is the length of one row.",
+      "Only cells that still have the old colour should spread the fill."
+    ]
+  },
+  {
+    "id": "m5-flood-fill",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Flood Fill (recursive DFS)",
+    "prompt": "**Flood Fill** (LeetCode 733). `image` is a grid of numbers. Starting from the cell `(sr, sc)`, change it and every cell connected to it up, down, left or right **with the same starting colour** to `color`. Return the image.\n\n```\nimage = [[1, 1, 1],\n         [1, 1, 0],\n         [1, 0, 1]]\nflood_fill(image, 1, 1, 2)  ->  [[2, 2, 2], [2, 2, 0], [2, 0, 1]]\n```\n\nThe bottom-right 1 is not connected (only diagonally), so it stays 1. Solve it with a recursive helper. Watch out: if the start cell already has `color`, there is nothing to do.",
+    "language": "python",
+    "starter_code": "def flood_fill(image, sr, sc, color):\n    old = image[sr][sc]\n\n    def fill(r, c):\n        # stop outside the grid or at a cell that is not old\n        # otherwise paint it and fill the four neighbours\n        pass\n\n    fill(sr, sc)\n    return image\n\n\nprint(flood_fill([[1, 1, 1], [1, 1, 0], [1, 0, 1]], 1, 1, 2))\nprint(flood_fill([[0, 0, 0], [0, 0, 0]], 0, 0, 0))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The two examples",
+        "stdin": "",
+        "expected": {
+          "stdout": "[[2, 2, 2], [2, 2, 0], [2, 0, 1]]\n[[0, 0, 0], [0, 0, 0]]"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "More grids",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert flood_fill([[5]], 0, 0, 7) == [[7]]\nassert flood_fill([[1, 2], [2, 1]], 0, 0, 3) == [[3, 2], [2, 1]], \"diagonal cells are not connected\"\nassert flood_fill([[0, 0, 0], [0, 1, 1]], 1, 1, 1) == [[0, 0, 0], [0, 1, 1]], \"already the new colour\"\nassert flood_fill([[1, 1, 0], [0, 1, 0], [0, 1, 1]], 2, 2, 9) == [[9, 9, 0], [0, 9, 0], [0, 9, 9]]"
+      }
+    ],
+    "hints": [
+      "Before anything else: `if old == color: return image`. Otherwise painted cells would look \"old\" forever.",
+      "In `fill(r, c)`: return if `r` or `c` is outside the grid, or `image[r][c] != old`.",
+      "Then `image[r][c] = color` and call `fill` on `(r + 1, c)`, `(r - 1, c)`, `(r, c + 1)` and `(r, c - 1)`."
+    ]
+  },
+  {
+    "id": "m5-order-bfs",
+    "type": "ordering",
+    "version": 1,
+    "title": "Order: flood fill with a queue",
+    "prompt": "Put the steps of the BFS flood fill in order.",
+    "items": [
+      {
+        "id": "i1",
+        "text": "Remember the start cell's old colour. If it already equals the new colour, return the image."
+      },
+      {
+        "id": "i6",
+        "text": "When the queue is empty, return the image."
+      },
+      {
+        "id": "i2",
+        "text": "Paint the start cell and put it in the queue."
+      },
+      {
+        "id": "i5",
+        "text": "Paint each neighbour that is inside the grid and still has the old colour, and add it to the back of the queue."
+      },
+      {
+        "id": "i4",
+        "text": "Look at its four neighbours: up, down, left and right."
+      },
+      {
+        "id": "i3",
+        "text": "While the queue is not empty, take the cell at the front."
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6"
+    ],
+    "hints": [
+      "Painting a cell when it joins the queue stops it from joining twice."
+    ]
+  },
+  {
+    "id": "m5-flood-fill-bfs",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Flood Fill again: BFS with a queue",
+    "prompt": "Solve Flood Fill again, this time **without recursion**: use a `deque` as a queue of cells still to visit. Name the function `flood_fill_bfs(image, sr, sc, color)`.\n\nWhy bother? Recursion keeps one call on the call stack for every cell on the current path, and Python stops at about 1,000 calls deep. One test fills a 100 × 100 grid of one colour, 10,000 cells in one region: too deep for recursion, easy for a queue.",
+    "language": "python",
+    "starter_code": "from collections import deque\n\n\ndef flood_fill_bfs(image, sr, sc, color):\n    old = image[sr][sc]\n    if old == color:\n        return image\n    queue = deque()\n    # paint the start cell and add it to the queue\n    # while the queue has cells: take one, paint and queue its old-coloured neighbours\n    return image\n\n\nprint(flood_fill_bfs([[1, 1, 1], [1, 1, 0], [1, 0, 1]], 1, 1, 2))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example",
+        "stdin": "",
+        "expected": {
+          "stdout": "[[2, 2, 2], [2, 2, 0], [2, 0, 1]]"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "More grids",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert flood_fill_bfs([[0, 0, 0], [0, 0, 0]], 0, 0, 0) == [[0, 0, 0], [0, 0, 0]]\nassert flood_fill_bfs([[1, 2], [2, 1]], 0, 0, 3) == [[3, 2], [2, 1]]\nassert flood_fill_bfs([[1, 1, 0], [0, 1, 0], [0, 1, 1]], 2, 2, 9) == [[9, 9, 0], [0, 9, 0], [0, 9, 9]]"
+      },
+      {
+        "id": "t3",
+        "name": "A 100 × 100 grid in one region",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "timeout_ms": 10000,
+        "check": "big = [[1] * 100 for _ in range(100)]\nresult = flood_fill_bfs(big, 0, 0, 2)\nassert all(cell == 2 for row in result for cell in row), \"every cell should be painted\""
+      }
+    ],
+    "hints": [
+      "Start: `image[sr][sc] = color` and `queue.append((sr, sc))`.",
+      "Loop `while queue:` and take `r, c = queue.popleft()`.",
+      "For each `(nr, nc)` in `[(r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)]`: if it is inside the grid and `image[nr][nc] == old`, paint it and append it."
+    ]
+  },
+  {
+    "id": "m5-power-of-two",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Going further: Power of Two (recursive)",
+    "prompt": "**Power of Two** (LeetCode 231). Write a **recursive** `is_power_of_two(n)`: `True` if `n` is 1, 2, 4, 8, 16, … and `False` otherwise.\n\n```\nis_power_of_two(1)   ->  True     (2 to the power 0)\nis_power_of_two(16)  ->  True\nis_power_of_two(3)   ->  False\n```\n\nThink: a power of two greater than 1 is even, and half of it is again a power of two.",
+    "language": "python",
+    "starter_code": "def is_power_of_two(n):\n    # base cases: what about 1? what about 0 or less? what about odd numbers?\n    # smaller step: is n // 2 a power of two?\n    return False\n\n\nprint(is_power_of_two(1))\nprint(is_power_of_two(16))\nprint(is_power_of_two(3))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The three examples",
+        "stdin": "",
+        "expected": {
+          "stdout": "True\nTrue\nFalse"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Zero, negatives and big numbers",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert is_power_of_two(0) is False, \"0 is not a power of two\"\nassert is_power_of_two(-8) is False, \"negative numbers are not\"\nassert is_power_of_two(2) is True\nassert is_power_of_two(6) is False, \"6 is even, but 3 is not a power of two\"\nassert is_power_of_two(2 ** 40) is True\nassert is_power_of_two(2 ** 40 + 2) is False"
+      }
+    ],
+    "hints": [
+      "Base cases: `n == 1` gives `True`; `n <= 0` or an odd `n` gives `False`.",
+      "Otherwise return `is_power_of_two(n // 2)`. Each call halves n, so this takes O(log n) calls."
+    ]
+  },
+  {
+    "id": "m5-islands",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Going further: Number of Islands",
+    "prompt": "**Number of Islands** (LeetCode 200). `grid` is a map of `\"1\"` (land) and `\"0\"` (water). An island is land connected up, down, left or right. Write `num_islands(grid)` that counts the islands.\n\n```\ngrid = [[\"1\", \"1\", \"0\", \"0\", \"0\"],\n        [\"1\", \"1\", \"0\", \"0\", \"0\"],\n        [\"0\", \"0\", \"1\", \"0\", \"0\"],\n        [\"0\", \"0\", \"0\", \"1\", \"1\"]]\nnum_islands(grid)  ->  3\n```\n\nIt is flood fill in a loop: scan every cell, and each time you find unvisited land, count one island and flood-fill it to water so it is not counted again. Each cell is visited a fixed number of times: O(rows × columns).",
+    "language": "python",
+    "starter_code": "from collections import deque\n\n\ndef num_islands(grid):\n    count = 0\n    # for every cell: if it is \"1\", count it and sink the whole island to \"0\"\n    return count\n\n\ngrid = [\n    [\"1\", \"1\", \"0\", \"0\", \"0\"],\n    [\"1\", \"1\", \"0\", \"0\", \"0\"],\n    [\"0\", \"0\", \"1\", \"0\", \"0\"],\n    [\"0\", \"0\", \"0\", \"1\", \"1\"],\n]\nprint(num_islands(grid))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example map",
+        "stdin": "",
+        "expected": {
+          "stdout": "3"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Other maps",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert num_islands([[\"0\"]]) == 0\nassert num_islands([[\"1\"]]) == 1\nassert num_islands([[\"1\", \"0\", \"1\"], [\"0\", \"1\", \"0\"], [\"1\", \"0\", \"1\"]]) == 5, \"diagonal land is not connected\"\nassert num_islands([[\"1\", \"1\", \"1\"], [\"0\", \"1\", \"0\"], [\"1\", \"1\", \"1\"]]) == 1"
+      }
+    ],
+    "hints": [
+      "Two loops: `for r in range(len(grid))` and `for c in range(len(grid[0]))`.",
+      "When `grid[r][c] == \"1\"`: add 1 to `count`, then flood-fill from `(r, c)`, turning every connected `\"1\"` into `\"0\"`.",
+      "Use the BFS flood fill from the last level, with `\"1\"` as the old colour and `\"0\"` as the new one."
+    ]
+  },
+  {
+    "id": "m5-check-leaf",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: find the leaves",
+    "prompt": "Which nodes are **leaves** in this tree?\n\n```\n        8\n       / \\\n      4   9\n     / \\\n    2   6\n```",
+    "options": [
+      {
+        "id": "a",
+        "text": "8 only",
+        "explanation": "8 is the root."
+      },
+      {
+        "id": "b",
+        "text": "4 and 9",
+        "explanation": "4 has two children, so it is not a leaf."
+      },
+      {
+        "id": "c",
+        "text": "2, 6 and 9",
+        "explanation": "Right: these three have no children."
+      },
+      {
+        "id": "d",
+        "text": "2 and 6 only",
+        "explanation": "9 has no children either."
+      }
+    ],
+    "correct_option": "c"
+  },
+  {
+    "id": "m5-check-queue",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: DFS or BFS?",
+    "prompt": "Which sentence about flood fill is true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Recursive DFS keeps its waiting work on the call stack; BFS keeps it in a queue.",
+        "explanation": "Right. That is why a huge region can overflow the recursion limit but not a deque."
+      },
+      {
+        "id": "b",
+        "text": "BFS needs recursion; DFS needs a queue.",
+        "explanation": "The other way round."
+      },
+      {
+        "id": "c",
+        "text": "BFS can paint cells of a different colour.",
+        "explanation": "Both only paint connected cells of the old colour."
+      },
+      {
+        "id": "d",
+        "text": "DFS and BFS paint different sets of cells.",
+        "explanation": "They paint the same cells, just in a different order."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m5-check-depth",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Checkpoint: depth of a tree",
+    "prompt": "What does this program print? Write each value on its own line.",
+    "language": "python",
+    "code": "class Node:\n    def __init__(self, value, left=None, right=None):\n        self.value = value\n        self.left = left\n        self.right = right\n\n\ndef depth(node):\n    if node is None:\n        return 0\n    return 1 + max(depth(node.left), depth(node.right))\n\n\nroot = Node(1, Node(2, Node(4), Node(5, Node(6))), Node(3))\nprint(depth(root))\nprint(depth(root.right))",
+    "expected_output": "4\n1",
+    "hints": [
+      "Draw it: 1 has children 2 and 3; 2 has children 4 and 5; 5 has a left child 6.",
+      "The longest path is 1 → 2 → 5 → 6."
+    ]
+  }
+]

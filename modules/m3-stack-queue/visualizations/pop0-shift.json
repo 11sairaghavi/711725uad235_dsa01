@@ -1,0 +1,207 @@
+{
+  "description": "Why list.pop(0) is slow. Removing A from the front of the list leaves a gap, so B, C, D and E each move one place left: 4 moves for 5 items, n - 1 in general, O(n). A deque's popleft just lets A go: 1 step, O(1).",
+  "structures": [
+    {
+      "id": "lst",
+      "kind": "array",
+      "label": "list: pop(0)"
+    },
+    {
+      "id": "dq",
+      "kind": "queue",
+      "label": "deque: popleft()"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Both hold A, B, C, D, E.",
+      "state": {
+        "lst": {
+          "kind": "array",
+          "items": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        "dq": {
+          "kind": "queue",
+          "items": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      }
+    },
+    {
+      "caption": "pop(0) takes A, leaving a gap at index 0.",
+      "state": {
+        "lst": {
+          "kind": "array",
+          "items": [
+            "",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        "dq": {
+          "kind": "queue",
+          "items": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      },
+      "highlight": [
+        "lst/0"
+      ]
+    },
+    {
+      "caption": "Move 1: B shifts to index 0.",
+      "state": {
+        "lst": {
+          "kind": "array",
+          "items": [
+            "B",
+            "",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        "dq": {
+          "kind": "queue",
+          "items": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      },
+      "highlight": [
+        "lst/0",
+        "lst/1"
+      ]
+    },
+    {
+      "caption": "Move 2: C shifts to index 1.",
+      "state": {
+        "lst": {
+          "kind": "array",
+          "items": [
+            "B",
+            "C",
+            "",
+            "D",
+            "E"
+          ]
+        },
+        "dq": {
+          "kind": "queue",
+          "items": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      },
+      "highlight": [
+        "lst/1",
+        "lst/2"
+      ]
+    },
+    {
+      "caption": "Move 3: D shifts to index 2.",
+      "state": {
+        "lst": {
+          "kind": "array",
+          "items": [
+            "B",
+            "C",
+            "D",
+            "",
+            "E"
+          ]
+        },
+        "dq": {
+          "kind": "queue",
+          "items": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      },
+      "highlight": [
+        "lst/2",
+        "lst/3"
+      ]
+    },
+    {
+      "caption": "Move 4: E shifts to index 3. One pop(0) cost n - 1 moves: O(n).",
+      "state": {
+        "lst": {
+          "kind": "array",
+          "items": [
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        "dq": {
+          "kind": "queue",
+          "items": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      },
+      "highlight": [
+        "lst/3"
+      ]
+    },
+    {
+      "caption": "deque.popleft() just lets A go. Nothing moves: O(1).",
+      "state": {
+        "lst": {
+          "kind": "array",
+          "items": [
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        "dq": {
+          "kind": "queue",
+          "items": [
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      }
+    }
+  ]
+}

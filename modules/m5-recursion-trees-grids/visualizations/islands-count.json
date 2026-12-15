@@ -1,0 +1,280 @@
+{
+  "description": "Counting islands on a 4 by 5 map. The scan finds land at (0, 0): island 1, and the flood fill sinks its four cells to 0. The scan finds land at (2, 2): island 2, one cell. The scan finds land at (3, 3): island 3, which also sinks (3, 4). Nothing is left: 3 islands.",
+  "structures": [
+    {
+      "id": "row0",
+      "kind": "array",
+      "label": "row 0"
+    },
+    {
+      "id": "row1",
+      "kind": "array",
+      "label": "row 1"
+    },
+    {
+      "id": "row2",
+      "kind": "array",
+      "label": "row 2"
+    },
+    {
+      "id": "row3",
+      "kind": "array",
+      "label": "row 3"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Scan from the top left. (0, 0) is land: count = 1.",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            "1",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "pointers": {
+            "scan": 0
+          }
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            "1",
+            "1",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ]
+        },
+        "row3": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1"
+          ]
+        }
+      },
+      "highlight": [
+        "row0/0"
+      ]
+    },
+    {
+      "caption": "Flood-fill island 1, turning its 4 connected cells into water, so they are never counted again.",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "pointers": {
+            "scan": 0
+          }
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ]
+        },
+        "row3": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1"
+          ]
+        }
+      },
+      "highlight": [
+        "row0/0",
+        "row0/1",
+        "row1/0",
+        "row1/1"
+      ]
+    },
+    {
+      "caption": "Keep scanning. Everything is water until (2, 2), which is land: count = 2. Sink it.",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "pointers": {
+            "scan": 2
+          }
+        },
+        "row3": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1"
+          ]
+        }
+      },
+      "highlight": [
+        "row2/2"
+      ]
+    },
+    {
+      "caption": "(3, 3) is land: count = 3. The flood fill sinks it and (3, 4).",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "row3": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "pointers": {
+            "scan": 3
+          }
+        }
+      },
+      "highlight": [
+        "row3/3",
+        "row3/4"
+      ]
+    },
+    {
+      "caption": "The scan reaches the end with no land left. Answer: 3 islands. Each cell was handled a fixed number of times: O(rows × columns).",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "row3": {
+          "kind": "array",
+          "items": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "description": "Searching for Priya. In the list, the search checks Asha, Ravi, Meena and John before it reaches Priya: 5 looks, and more for longer lists. In the set, Priya's hash points straight to where it is stored: 1 look, however big the set is.",
+  "structures": [
+    {
+      "id": "names",
+      "kind": "array",
+      "label": "a list: x in names"
+    },
+    {
+      "id": "set",
+      "kind": "hash-map",
+      "label": "a set: x in names_set"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "List, look 1: Asha is not Priya.",
+      "state": {
+        "names": {
+          "kind": "array",
+          "items": [
+            "Asha",
+            "Ravi",
+            "Meena",
+            "John",
+            "Priya"
+          ],
+          "pointers": {
+            "i": 0
+          }
+        },
+        "set": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "Asha",
+              "value": "✓"
+            },
+            {
+              "key": "Ravi",
+              "value": "✓"
+            },
+            {
+              "key": "Meena",
+              "value": "✓"
+            },
+            {
+              "key": "John",
+              "value": "✓"
+            },
+            {
+              "key": "Priya",
+              "value": "✓"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "names/0"
+      ]
+    },
+    {
+      "caption": "List, look 2: Ravi is not Priya.",
+      "state": {
+        "names": {
+          "kind": "array",
+          "items": [
+            "Asha",
+            "Ravi",
+            "Meena",
+            "John",
+            "Priya"
+          ],
+          "pointers": {
+            "i": 1
+          }
+        },
+        "set": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "Asha",
+              "value": "✓"
+            },
+            {
+              "key": "Ravi",
+              "value": "✓"
+            },
+            {
+              "key": "Meena",
+              "value": "✓"
+            },
+            {
+              "key": "John",
+              "value": "✓"
+            },
+            {
+              "key": "Priya",
+              "value": "✓"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "names/1"
+      ]
+    },
+    {
+      "caption": "List, look 3: Meena is not Priya.",
+      "state": {
+        "names": {
+          "kind": "array",
+          "items": [
+            "Asha",
+            "Ravi",
+            "Meena",
+            "John",
+            "Priya"
+          ],
+          "pointers": {
+            "i": 2
+          }
+        },
+        "set": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "Asha",
+              "value": "✓"
+            },
+            {
+              "key": "Ravi",
+              "value": "✓"
+            },
+            {
+              "key": "Meena",
+              "value": "✓"
+            },
+            {
+              "key": "John",
+              "value": "✓"
+            },
+            {
+              "key": "Priya",
+              "value": "✓"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "names/2"
+      ]
+    },
+    {
+      "caption": "List, look 4: John is not Priya.",
+      "state": {
+        "names": {
+          "kind": "array",
+          "items": [
+            "Asha",
+            "Ravi",
+            "Meena",
+            "John",
+            "Priya"
+          ],
+          "pointers": {
+            "i": 3
+          }
+        },
+        "set": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "Asha",
+              "value": "✓"
+            },
+            {
+              "key": "Ravi",
+              "value": "✓"
+            },
+            {
+              "key": "Meena",
+              "value": "✓"
+            },
+            {
+              "key": "John",
+              "value": "✓"
+            },
+            {
+              "key": "Priya",
+              "value": "✓"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "names/3"
+      ]
+    },
+    {
+      "caption": "List, look 5: found Priya. A list search is O(n).",
+      "state": {
+        "names": {
+          "kind": "array",
+          "items": [
+            "Asha",
+            "Ravi",
+            "Meena",
+            "John",
+            "Priya"
+          ],
+          "pointers": {
+            "i": 4
+          }
+        },
+        "set": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "Asha",
+              "value": "✓"
+            },
+            {
+              "key": "Ravi",
+              "value": "✓"
+            },
+            {
+              "key": "Meena",
+              "value": "✓"
+            },
+            {
+              "key": "John",
+              "value": "✓"
+            },
+            {
+              "key": "Priya",
+              "value": "✓"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "names/4"
+      ]
+    },
+    {
+      "caption": "Set: the hash of Priya says exactly where to look. 1 look, O(1) on average.",
+      "state": {
+        "names": {
+          "kind": "array",
+          "items": [
+            "Asha",
+            "Ravi",
+            "Meena",
+            "John",
+            "Priya"
+          ]
+        },
+        "set": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "Asha",
+              "value": "✓"
+            },
+            {
+              "key": "Ravi",
+              "value": "✓"
+            },
+            {
+              "key": "Meena",
+              "value": "✓"
+            },
+            {
+              "key": "John",
+              "value": "✓"
+            },
+            {
+              "key": "Priya",
+              "value": "✓"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "set/Priya"
+      ]
+    }
+  ]
+}

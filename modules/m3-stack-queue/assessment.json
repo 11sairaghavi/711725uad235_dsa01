@@ -1,0 +1,36 @@
+{
+  "id": "m3-check",
+  "title": "Stack and queue checkpoint",
+  "description": "Choose between a stack and a queue, and check brackets with a stack.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": null,
+  "shuffle_questions": true,
+  "questions": [
+    {
+      "activity_id": "m3-check-which",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m3-check-pop0",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m3-check-predict",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m3-predict-queue",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m3-valid-parentheses",
+      "points": 30,
+      "required": true
+    }
+  ]
+}

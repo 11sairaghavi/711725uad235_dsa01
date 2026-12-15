@@ -1,0 +1,79 @@
+{
+  "id": "m6-revision-lab",
+  "title": "Lab: revision and practice round",
+  "description": "A recap of the six patterns and the clue words that point to each, then a practice round of three easy problems solved in pairs, and the end-of-day quiz. Going further: an introduction to dynamic programming with Climbing Stairs and memoisation.",
+  "order": 6,
+  "estimated_minutes": 60,
+  "xp_reward": 100,
+  "difficulty": "intermediate",
+  "learning_objectives": [
+    "Name the six patterns and the clue words that point to each",
+    "Follow the same method on a new problem: example by hand, brute force, Big-O, pattern, better way, edge cases",
+    "Solve Valid Anagram, Search Insert Position and Two Sum without help",
+    "Explain how memoisation stops recursion from repeating work"
+  ],
+  "skills": [
+    "recognise-pattern"
+  ],
+  "prerequisites": [
+    "m5-recursion-trees-grids"
+  ],
+  "levels": [
+    {
+      "activity": "m6-match-clues",
+      "learn": "learn/01-six-patterns.md",
+      "story": {
+        "title": "The last hour",
+        "scenario": "It is 3:20. Six patterns since breakfast. Before the practice round, the trainer puts one question on the board: when you meet a brand-new problem, how do you know which pattern to use?\n\nThe answer is in the problem's own words.",
+        "context": "Clue words are how you recognise a pattern in a problem you have never seen.",
+        "task": "Match each set of clue words to its pattern."
+      }
+    },
+    {
+      "activity": "m6-which-1"
+    },
+    {
+      "activity": "m6-which-2"
+    },
+    {
+      "activity": "m6-which-3"
+    },
+    {
+      "activity": "m6-order-method",
+      "learn": "learn/02-the-method.md"
+    },
+    {
+      "activity": "m6-valid-anagram",
+      "learn": "learn/03-practice-round.md",
+      "story": {
+        "title": "Practice round",
+        "scenario": "Thirty-five minutes, three problems, in pairs. One of you types; the other reads the code aloud and checks it against the examples. Swap after each problem.",
+        "task": "Solve Valid Anagram from a blank page."
+      }
+    },
+    {
+      "activity": "m6-search-insert"
+    },
+    {
+      "activity": "m6-two-sum"
+    },
+    {
+      "activity": "m6-predict-memo",
+      "learn": "learn/04-going-further-memoisation.md"
+    },
+    {
+      "activity": "m6-climbing-stairs"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m6-valid-anagram",
+      "m6-search-insert",
+      "m6-two-sum"
+    ]
+  }
+}

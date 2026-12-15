@@ -1,0 +1,171 @@
+{
+  "description": "Checking Taco cat! with two pointers. The ! at the right end is skipped, then T and t match ignoring case, a and a match, and c and c match. The space in the middle is skipped, the pointers meet, and the phrase is a palindrome.",
+  "structures": [
+    {
+      "id": "s",
+      "kind": "array",
+      "label": "s = \"Taco cat!\" (␣ is a space)"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "left = 0, right = 8. ! is not a letter or digit: skip it, right moves to 7.",
+      "state": {
+        "s": {
+          "kind": "array",
+          "items": [
+            "T",
+            "a",
+            "c",
+            "o",
+            "␣",
+            "c",
+            "a",
+            "t",
+            "!"
+          ],
+          "pointers": {
+            "left": 0,
+            "right": 8
+          }
+        }
+      },
+      "highlight": [
+        "s/8"
+      ]
+    },
+    {
+      "caption": "Compare T and t. Lowercase, both are t: a match. Move both inward.",
+      "state": {
+        "s": {
+          "kind": "array",
+          "items": [
+            "T",
+            "a",
+            "c",
+            "o",
+            "␣",
+            "c",
+            "a",
+            "t",
+            "!"
+          ],
+          "pointers": {
+            "left": 0,
+            "right": 7
+          }
+        }
+      },
+      "highlight": [
+        "s/0",
+        "s/7"
+      ]
+    },
+    {
+      "caption": "Compare a and a: a match. Move both inward.",
+      "state": {
+        "s": {
+          "kind": "array",
+          "items": [
+            "T",
+            "a",
+            "c",
+            "o",
+            "␣",
+            "c",
+            "a",
+            "t",
+            "!"
+          ],
+          "pointers": {
+            "left": 1,
+            "right": 6
+          }
+        }
+      },
+      "highlight": [
+        "s/1",
+        "s/6"
+      ]
+    },
+    {
+      "caption": "Compare c and c: a match. Move both inward.",
+      "state": {
+        "s": {
+          "kind": "array",
+          "items": [
+            "T",
+            "a",
+            "c",
+            "o",
+            "␣",
+            "c",
+            "a",
+            "t",
+            "!"
+          ],
+          "pointers": {
+            "left": 2,
+            "right": 5
+          }
+        }
+      },
+      "highlight": [
+        "s/2",
+        "s/5"
+      ]
+    },
+    {
+      "caption": "left = 3, right = 4. The space is not a letter: skip it, right moves to 3.",
+      "state": {
+        "s": {
+          "kind": "array",
+          "items": [
+            "T",
+            "a",
+            "c",
+            "o",
+            "␣",
+            "c",
+            "a",
+            "t",
+            "!"
+          ],
+          "pointers": {
+            "left": 3,
+            "right": 4
+          }
+        }
+      },
+      "highlight": [
+        "s/4"
+      ]
+    },
+    {
+      "caption": "left = right = 3: the pointers have met. Every pair matched: it is a palindrome. O(n) time, O(1) memory.",
+      "state": {
+        "s": {
+          "kind": "array",
+          "items": [
+            "T",
+            "a",
+            "c",
+            "o",
+            "␣",
+            "c",
+            "a",
+            "t",
+            "!"
+          ],
+          "pointers": {
+            "left": 3,
+            "right": 3
+          }
+        }
+      },
+      "highlight": [
+        "s/3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+[
+  {
+    "id": "m2-predict-reverse",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: two pointers swap",
+    "prompt": "Two pointers start at both ends and swap their items until they meet. What does this program print? Write each value on its own line.",
+    "language": "python",
+    "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\"]\nleft, right = 0, len(letters) - 1\nwhile left < right:\n    letters[left], letters[right] = letters[right], letters[left]\n    left += 1\n    right -= 1\nprint(\"\".join(letters))\nprint(left, right)",
+    "expected_output": "edcba\n2 2",
+    "hints": [
+      "Swap 1: positions 0 and 4. Swap 2: positions 1 and 3.",
+      "After two swaps, `left` and `right` are both 2, and `2 < 2` is false."
+    ]
+  },
+  {
+    "id": "m2-palindrome-cleanup",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "What counts in a palindrome?",
+    "prompt": "In Valid Palindrome, `\"A man, a plan, a canal: Panama\"` counts as a palindrome. Which characters do you compare?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every character, exactly as written",
+        "explanation": "Then the spaces, commas and capital A would break it."
+      },
+      {
+        "id": "b",
+        "text": "Letters and digits only, ignoring upper and lower case",
+        "explanation": "Right: skip anything that is not `isalnum()`, and compare with `lower()`."
+      },
+      {
+        "id": "c",
+        "text": "Letters only, keeping upper and lower case",
+        "explanation": "`A` and `a` must count as the same letter, and digits count too."
+      },
+      {
+        "id": "d",
+        "text": "Only the first and last word",
+        "explanation": "Every letter and digit matters."
+      }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "m2-valid-palindrome",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Valid Palindrome",
+    "prompt": "**Valid Palindrome** (LeetCode 125). A phrase is a palindrome if, after keeping only letters and digits and ignoring case, it reads the same forwards and backwards. Write `is_palindrome(s)`.\n\n```\nis_palindrome(\"A man, a plan, a canal: Panama\")  ->  True\nis_palindrome(\"race a car\")                      ->  False\nis_palindrome(\" \")                               ->  True\n```\n\nUse two pointers: `left` from the start, `right` from the end. Skip characters that are not letters or digits, compare, then move both inward. O(n) time and no extra list.",
+    "language": "python",
+    "starter_code": "def is_palindrome(s):\n    left, right = 0, len(s) - 1\n    # move left and right towards each other\n    return False\n\n\nprint(is_palindrome(\"A man, a plan, a canal: Panama\"))\nprint(is_palindrome(\"race a car\"))\nprint(is_palindrome(\" \"))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The three examples",
+        "stdin": "",
+        "expected": {
+          "stdout": "True\nFalse\nTrue"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "More phrases",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert is_palindrome(\"Racecar\") is True, \"case should not matter\"\nassert is_palindrome(\"0P\") is False, \"digits count too\"\nassert is_palindrome(\"No 'x' in Nixon\") is True\nassert is_palindrome(\"\") is True\nassert is_palindrome(\"ab\") is False"
+      }
+    ],
+    "hints": [
+      "Loop `while left < right:`.",
+      "If `s[left]` is not `isalnum()`, move `left` one step right and `continue`. Do the same for `right`, moving left.",
+      "Compare `s[left].lower()` and `s[right].lower()`. Different: return `False`. Same: move both inward."
+    ]
+  },
+  {
+    "id": "m2-fix-palindrome",
+    "type": "debugging",
+    "version": 1,
+    "title": "Debug: Racecar is not a palindrome?",
+    "prompt": "This checker says `\"Racecar\"` is **not** a palindrome. Fix it so the program prints `True` and then `False`.",
+    "language": "python",
+    "starter_code": "def is_palindrome(word):\n    left, right = 0, len(word) - 1\n    while left < right:\n        if word[left] != word[right]:\n            return False\n        left += 1\n        right -= 1\n    return True\n\n\nprint(is_palindrome(\"Racecar\"))\nprint(is_palindrome(\"Python\"))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints True then False",
+        "stdin": "",
+        "expected": {
+          "stdout": "True\nFalse"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Other words",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert is_palindrome(\"Madam\") is True\nassert is_palindrome(\"level\") is True\nassert is_palindrome(\"Ab\") is False"
+      }
+    ],
+    "hints": [
+      "Which two letters are compared first? Are they really different?",
+      "`\"R\" != \"r\"` in Python. Compare lowercase letters: `word[left].lower()`."
+    ]
+  },
+  {
+    "id": "m2-window-clues",
+    "type": "multi-select",
+    "version": 1,
+    "title": "Spot the sliding window",
+    "prompt": "Which of these problems fit a **fixed-size sliding window**? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "The highest total rainfall over any 7 consecutive days",
+        "explanation": "Seven consecutive days is a window of size 7."
+      },
+      {
+        "id": "b",
+        "text": "The average of every 5 consecutive sensor readings",
+        "explanation": "Each average covers the next window of 5."
+      },
+      {
+        "id": "c",
+        "text": "Two numbers in a sorted list that add up to 50",
+        "explanation": "That is two pointers from both ends, not a window."
+      },
+      {
+        "id": "d",
+        "text": "Whether a word is a palindrome",
+        "explanation": "That is two pointers from both ends."
+      },
+      {
+        "id": "e",
+        "text": "The most vowels in any substring of length k",
+        "explanation": "A substring of length k is a window of size k."
+      }
+    ],
+    "correct_options": [
+      "a",
+      "b",
+      "e"
+    ],
+    "hints": [
+      "Look for the clue words: consecutive, contiguous, subarray or substring, of size k."
+    ]
+  },
+  {
+    "id": "m2-fill-window",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Fill in: slide the window",
+    "prompt": "Complete the sliding window. Sum the first window once, then for each new item, add it and drop the item that just left the window.",
+    "template": "def max_sum(nums, k):\n    window = sum(nums[:{{first}}])\n    best = window\n    for i in range(k, len(nums)):\n        window += nums[{{add}}] - nums[{{drop}}]\n        best = max(best, window)\n    return best",
+    "blanks": [
+      {
+        "id": "first",
+        "accepted": [
+          "k"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "add",
+        "accepted": [
+          "i"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "drop",
+        "accepted": [
+          "i - k",
+          "i-k"
+        ],
+        "case_sensitive": true
+      }
+    ],
+    "hints": [
+      "The first window holds the first k items.",
+      "The item that enters is at index `i`. The one that leaves is k places behind it."
+    ]
+  },
+  {
+    "id": "m2-max-sum-k",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Max Sum Subarray of Size K",
+    "prompt": "**Maximum Sum Subarray of Size K.** Write `max_sum_subarray(nums, k)`: the largest sum of any `k` consecutive items. You may assume `1 <= k <= len(nums)`.\n\n```\nmax_sum_subarray([2, 1, 5, 1, 3, 2], 3)  ->  9     because 5 + 1 + 3 = 9\nmax_sum_subarray([2, 3, 4, 1, 5], 2)     ->  7     because 3 + 4 = 7\n```\n\nBrute force sums every window from scratch: O(n·k). The sliding window adds one item and drops one: O(n). One test uses 100,000 numbers with `k = 50,000`.",
+    "language": "python",
+    "starter_code": "def max_sum_subarray(nums, k):\n    # 1. Sum the first k items.\n    # 2. Slide: add the new item, drop the old one, keep the best.\n    return 0\n\n\nprint(max_sum_subarray([2, 1, 5, 1, 3, 2], 3))\nprint(max_sum_subarray([2, 3, 4, 1, 5], 2))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The two examples",
+        "stdin": "",
+        "expected": {
+          "stdout": "9\n7"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Edge cases",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert max_sum_subarray([4, 2, 1], 3) == 7, \"k equal to the length: one window\"\nassert max_sum_subarray([5], 1) == 5\nassert max_sum_subarray([-1, -2, -3, -4], 2) == -3, \"all negative: the best can be below 0\"\nassert max_sum_subarray([1, 9, 1, 1, 9], 1) == 9"
+      },
+      {
+        "id": "t3",
+        "name": "Fast on 100,000 numbers",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "timeout_ms": 10000,
+        "check": "nums = list(range(100000))\nassert max_sum_subarray(nums, 50000) == sum(range(50000, 100000))"
+      }
+    ],
+    "hints": [
+      "Start with `window = sum(nums[:k])` and `best = window`.",
+      "For `i` from `k` to the end: `window += nums[i] - nums[i - k]`, then `best = max(best, window)`.",
+      "Do not start `best` at 0: if every number is negative, the answer is negative too."
+    ]
+  },
+  {
+    "id": "m2-fix-window",
+    "type": "debugging",
+    "version": 1,
+    "title": "Debug: the last window is missing",
+    "prompt": "For `[1, 2, 3, 4, 5]` and `k = 2` the best window is `4 + 5 = 9`, but this program prints `7`. Fix it.",
+    "language": "python",
+    "starter_code": "def max_sum_subarray(nums, k):\n    window = sum(nums[:k])\n    best = window\n    for i in range(k, len(nums) - 1):\n        window += nums[i] - nums[i - k]\n        best = max(best, window)\n    return best\n\n\nprint(max_sum_subarray([1, 2, 3, 4, 5], 2))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints 9",
+        "stdin": "",
+        "expected": {
+          "stdout": "9"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Other lists",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert max_sum_subarray([1, 1, 1, 10], 2) == 11\nassert max_sum_subarray([3, 1, 2], 1) == 3"
+      }
+    ],
+    "hints": [
+      "Write down the values `i` takes for a list of 5 items. Which index is never reached?",
+      "`range` already stops before its end value. `range(k, len(nums))` reaches the last index."
+    ]
+  },
+  {
+    "id": "m2-pair-target",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Going further: Pair with Target Sum",
+    "prompt": "**Pair with Target Sum.** `nums` is sorted from smallest to largest. Write `pair_with_target_sum(nums, target)`: return the indexes `[left, right]` of two items that add up to `target`, or `[-1, -1]` if there are none.\n\n```\npair_with_target_sum([1, 2, 3, 4, 6], 6)  ->  [1, 3]     because 2 + 4 = 6\npair_with_target_sum([2, 5, 9, 11], 11)   ->  [0, 2]\npair_with_target_sum([1, 2, 3], 10)       ->  [-1, -1]\n```\n\nBecause the list is sorted, two pointers find the pair in O(n) with no extra memory: if the sum is too small, move `left` right; if it is too big, move `right` left.",
+    "language": "python",
+    "starter_code": "def pair_with_target_sum(nums, target):\n    left, right = 0, len(nums) - 1\n    # move the pointers until they meet\n    return [-1, -1]\n\n\nprint(pair_with_target_sum([1, 2, 3, 4, 6], 6))\nprint(pair_with_target_sum([2, 5, 9, 11], 11))\nprint(pair_with_target_sum([1, 2, 3], 10))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The three examples",
+        "stdin": "",
+        "expected": {
+          "stdout": "[1, 3]\n[0, 2]\n[-1, -1]"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "More lists",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert pair_with_target_sum([], 5) == [-1, -1]\nassert pair_with_target_sum([5], 10) == [-1, -1], \"one item cannot pair with itself\"\nassert pair_with_target_sum([-4, -1, 3, 8], 2) == [1, 2]"
+      },
+      {
+        "id": "t3",
+        "name": "Fast on 100,000 numbers",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "timeout_ms": 10000,
+        "check": "nums = list(range(0, 200000, 2))\nassert pair_with_target_sum(nums, 399994) == [99998, 99999]"
+      }
+    ],
+    "hints": [
+      "Loop `while left < right:` and work out `total = nums[left] + nums[right]`.",
+      "Equal: return the pair. Too small: `left += 1` gives a bigger number. Too big: `right -= 1`."
+    ]
+  },
+  {
+    "id": "m2-check-clue",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: which pattern?",
+    "prompt": "*Find the highest total marks over any 4 consecutive tests.* Which pattern fits best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Two pointers from both ends",
+        "explanation": "Nothing here moves in from both ends."
+      },
+      {
+        "id": "b",
+        "text": "A fixed-size sliding window",
+        "explanation": "Right: \"any 4 consecutive\" is a window of size 4."
+      },
+      {
+        "id": "c",
+        "text": "A set of values seen so far",
+        "explanation": "Nothing needs to be remembered for a later lookup."
+      },
+      {
+        "id": "d",
+        "text": "A nested loop is the only way",
+        "explanation": "That is the brute force; the window does it in O(n)."
+      }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "m2-check-sorted",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: why sorted?",
+    "prompt": "In Pair with Target Sum, when `nums[left] + nums[right]` is too **small**, we move `left` one step right. Why does that make the sum bigger?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Because the list is sorted, so the next item on the right is at least as big",
+        "explanation": "Right. On an unsorted list this reasoning fails, so sort first or use a dict."
+      },
+      {
+        "id": "b",
+        "text": "Because `left` is always smaller than `right`",
+        "explanation": "The positions are smaller, but that says nothing about the values unless the list is sorted."
+      },
+      {
+        "id": "c",
+        "text": "Because Python adds bigger numbers first",
+        "explanation": "Python adds the numbers you give it, in any order."
+      },
+      {
+        "id": "d",
+        "text": "It does not; it is a guess",
+        "explanation": "It is guaranteed, but only because the list is sorted."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m2-check-bigo",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: cost of the window",
+    "prompt": "A list has `n` items and the window size is `k`. What is the Big-O of the sliding-window solution, and of recomputing each window's sum from scratch?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Window O(n); from scratch O(n·k)",
+        "explanation": "Right: the window does one add and one drop per step, while the brute force re-adds k items per window."
+      },
+      {
+        "id": "b",
+        "text": "Window O(n·k); from scratch O(n)",
+        "explanation": "The other way round."
+      },
+      {
+        "id": "c",
+        "text": "Both O(n²)",
+        "explanation": "Neither has a loop over all n inside another loop over all n."
+      },
+      {
+        "id": "d",
+        "text": "Both O(1)",
+        "explanation": "Both must look at every item at least once."
+      }
+    ],
+    "correct_option": "a"
+  }
+]

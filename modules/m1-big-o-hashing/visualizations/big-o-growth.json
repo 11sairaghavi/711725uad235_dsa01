@@ -1,0 +1,192 @@
+{
+  "description": "How many steps O(1), O(n) and O(n²) take as n doubles from 1 to 16. O(1) stays at 1 step. O(n) doubles each time: 1, 2, 4, 8, 16. O(n²) quadruples: 1, 4, 16, 64, 256.",
+  "structures": [
+    {
+      "id": "o1",
+      "kind": "array",
+      "label": "O(1): steps for n = 1, 2, 4, 8, 16"
+    },
+    {
+      "id": "on",
+      "kind": "array",
+      "label": "O(n): steps"
+    },
+    {
+      "id": "on2",
+      "kind": "array",
+      "label": "O(n²): steps"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "n = 1: every kind of code takes about 1 step.",
+      "state": {
+        "o1": {
+          "kind": "array",
+          "items": [
+            1
+          ]
+        },
+        "on": {
+          "kind": "array",
+          "items": [
+            1
+          ]
+        },
+        "on2": {
+          "kind": "array",
+          "items": [
+            1
+          ]
+        }
+      },
+      "highlight": [
+        "o1/0",
+        "on/0",
+        "on2/0"
+      ]
+    },
+    {
+      "caption": "n = 2: O(1) still 1 step, O(n) 2 steps, O(n²) 4 steps.",
+      "state": {
+        "o1": {
+          "kind": "array",
+          "items": [
+            1,
+            1
+          ]
+        },
+        "on": {
+          "kind": "array",
+          "items": [
+            1,
+            2
+          ]
+        },
+        "on2": {
+          "kind": "array",
+          "items": [
+            1,
+            4
+          ]
+        }
+      },
+      "highlight": [
+        "o1/1",
+        "on/1",
+        "on2/1"
+      ]
+    },
+    {
+      "caption": "n = 4: O(n) doubles to 4; O(n²) quadruples to 16.",
+      "state": {
+        "o1": {
+          "kind": "array",
+          "items": [
+            1,
+            1,
+            1
+          ]
+        },
+        "on": {
+          "kind": "array",
+          "items": [
+            1,
+            2,
+            4
+          ]
+        },
+        "on2": {
+          "kind": "array",
+          "items": [
+            1,
+            4,
+            16
+          ]
+        }
+      },
+      "highlight": [
+        "o1/2",
+        "on/2",
+        "on2/2"
+      ]
+    },
+    {
+      "caption": "n = 8: 1, 8 and 64 steps.",
+      "state": {
+        "o1": {
+          "kind": "array",
+          "items": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "on": {
+          "kind": "array",
+          "items": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        "on2": {
+          "kind": "array",
+          "items": [
+            1,
+            4,
+            16,
+            64
+          ]
+        }
+      },
+      "highlight": [
+        "o1/3",
+        "on/3",
+        "on2/3"
+      ]
+    },
+    {
+      "caption": "n = 16: 1, 16 and 256 steps. Each doubling of n multiplies O(n²) by 4. At n = 1,000,000 that is a trillion steps.",
+      "state": {
+        "o1": {
+          "kind": "array",
+          "items": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "on": {
+          "kind": "array",
+          "items": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ]
+        },
+        "on2": {
+          "kind": "array",
+          "items": [
+            1,
+            4,
+            16,
+            64,
+            256
+          ]
+        }
+      },
+      "highlight": [
+        "o1/4",
+        "on/4",
+        "on2/4"
+      ]
+    }
+  ]
+}

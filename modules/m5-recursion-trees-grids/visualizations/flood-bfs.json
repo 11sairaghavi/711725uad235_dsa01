@@ -1,0 +1,256 @@
+{
+  "description": "BFS flood fill on a 3 by 3 grid, starting at row 1, column 1, painting 1s as 2. The queue holds cells waiting to be visited. Cells are painted as they join the queue. The connected 1s become 2s; the 1 in the bottom-right corner touches only diagonally and stays 1.",
+  "structures": [
+    {
+      "id": "row0",
+      "kind": "array",
+      "label": "row 0"
+    },
+    {
+      "id": "row1",
+      "kind": "array",
+      "label": "row 1"
+    },
+    {
+      "id": "row2",
+      "kind": "array",
+      "label": "row 2"
+    },
+    {
+      "id": "q",
+      "kind": "queue",
+      "label": "Queue of cells (row, col)"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Start at (1, 1). Its old colour is 1. Paint it 2 and add it to the queue.",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            1,
+            1,
+            1
+          ]
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            1,
+            2,
+            0
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            1,
+            0,
+            1
+          ]
+        },
+        "q": {
+          "kind": "queue",
+          "items": [
+            "(1,1)"
+          ]
+        }
+      },
+      "highlight": [
+        "row1/1",
+        "q/0"
+      ]
+    },
+    {
+      "caption": "Take (1, 1). Its neighbours (0, 1) and (1, 0) are 1: paint them and queue them. (2, 1) and (1, 2) are 0: skip.",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            1,
+            2,
+            1
+          ]
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            2,
+            2,
+            0
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            1,
+            0,
+            1
+          ]
+        },
+        "q": {
+          "kind": "queue",
+          "items": [
+            "(0,1)",
+            "(1,0)"
+          ]
+        }
+      },
+      "highlight": [
+        "row0/1",
+        "row1/0"
+      ]
+    },
+    {
+      "caption": "Take (0, 1). Its neighbours (0, 2) and (0, 0) are 1: paint and queue them.",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            2,
+            2,
+            2
+          ]
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            2,
+            2,
+            0
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            1,
+            0,
+            1
+          ]
+        },
+        "q": {
+          "kind": "queue",
+          "items": [
+            "(1,0)",
+            "(0,2)",
+            "(0,0)"
+          ]
+        }
+      },
+      "highlight": [
+        "row0/2",
+        "row0/0"
+      ]
+    },
+    {
+      "caption": "Take (1, 0). Its neighbour (2, 0) is 1: paint and queue it.",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            2,
+            2,
+            2
+          ]
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            2,
+            2,
+            0
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            2,
+            0,
+            1
+          ]
+        },
+        "q": {
+          "kind": "queue",
+          "items": [
+            "(0,2)",
+            "(0,0)",
+            "(2,0)"
+          ]
+        }
+      },
+      "highlight": [
+        "row2/0"
+      ]
+    },
+    {
+      "caption": "Take (0, 2), then (0, 0), then (2, 0). None of them has a neighbour that is still 1.",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            2,
+            2,
+            2
+          ]
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            2,
+            2,
+            0
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            2,
+            0,
+            1
+          ]
+        },
+        "q": {
+          "kind": "queue",
+          "items": []
+        }
+      }
+    },
+    {
+      "caption": "The queue is empty: done. The 1 at (2, 2) touches only diagonally, so it stays 1.",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            2,
+            2,
+            2
+          ]
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            2,
+            2,
+            0
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            2,
+            0,
+            1
+          ]
+        },
+        "q": {
+          "kind": "queue",
+          "items": []
+        }
+      },
+      "highlight": [
+        "row2/2"
+      ]
+    }
+  ]
+}

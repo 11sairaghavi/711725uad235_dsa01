@@ -1,0 +1,101 @@
+{
+  "id": "m5-recursion-trees-grids",
+  "title": "Recursion, trees and grid search",
+  "description": "Recursion with a base case and the call stack, Fibonacci traced step by step; binary tree words (root, child, leaf, depth); tree depth as a recursive question; and flood fill on a grid, once as recursive DFS and once as BFS with a queue. Problems: Maximum Depth of Binary Tree, Flood Fill, Power of Two and Number of Islands.",
+  "order": 5,
+  "estimated_minutes": 60,
+  "xp_reward": 100,
+  "difficulty": "intermediate",
+  "learning_objectives": [
+    "Write a recursive function with a base case and a smaller step",
+    "Follow the call stack as recursive calls start and return",
+    "Explain why plain recursive Fibonacci repeats work",
+    "Name the root, children, leaves and depth of a binary tree",
+    "Find a tree's maximum depth recursively",
+    "Flood-fill a grid with recursive DFS and with BFS and a queue"
+  ],
+  "skills": [
+    "recursion",
+    "trees-grids"
+  ],
+  "prerequisites": [
+    "m4-binary-search"
+  ],
+  "levels": [
+    {
+      "activity": "m5-base-case",
+      "learn": "learn/01-recursion-and-base-case.md",
+      "story": {
+        "title": "Russian dolls",
+        "scenario": "A volunteer is unpacking a set of nesting dolls for the fest's craft stall. Open a doll, and there is a smaller doll inside. Keep going until you reach the tiny one that does not open.\n\nThat is recursion: the same job on a smaller piece, until a case so small it needs no more work.",
+        "context": "Every recursive function needs a base case that stops it.",
+        "task": "Spot what goes wrong without a base case."
+      }
+    },
+    {
+      "activity": "m5-predict-countdown"
+    },
+    {
+      "activity": "m5-predict-unwind",
+      "learn": "learn/02-call-stack.md"
+    },
+    {
+      "activity": "m5-predict-fib",
+      "learn": "learn/03-fibonacci.md"
+    },
+    {
+      "activity": "m5-match-tree-words",
+      "learn": "learn/04-tree-words.md",
+      "story": {
+        "title": "The fest's org chart",
+        "scenario": "The fest has one convenor at the top. Under the convenor are two leads, and each lead has volunteers under them. The team wants to know how many levels the chart has.",
+        "context": "A family tree, an org chart and a folder of folders are all trees.",
+        "task": "Match each tree word to its meaning."
+      }
+    },
+    {
+      "activity": "m5-tree-depth"
+    },
+    {
+      "activity": "m5-max-depth",
+      "learn": "learn/05-max-depth.md"
+    },
+    {
+      "activity": "m5-fill-dfs",
+      "learn": "learn/06-grids-and-dfs.md",
+      "story": {
+        "title": "The paint bucket",
+        "scenario": "The fest poster is drawn as a grid of coloured squares. The designer clicks one blue square with the paint-bucket tool, and the whole connected blue area turns orange.",
+        "task": "Complete the recursive flood fill."
+      }
+    },
+    {
+      "activity": "m5-flood-fill"
+    },
+    {
+      "activity": "m5-order-bfs",
+      "learn": "learn/07-bfs-with-a-queue.md"
+    },
+    {
+      "activity": "m5-flood-fill-bfs"
+    },
+    {
+      "activity": "m5-power-of-two",
+      "learn": "learn/08-going-further-power-of-two.md"
+    },
+    {
+      "activity": "m5-islands",
+      "learn": "learn/09-going-further-islands.md"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m5-max-depth",
+      "m5-flood-fill"
+    ]
+  }
+}

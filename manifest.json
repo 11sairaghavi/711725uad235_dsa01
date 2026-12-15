@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "content_id": "dsa-six-patterns",
+  "content_version": "1.0.0",
+  "minimum_app_version": "0.3.1",
+  "required_features": [
+    "activity:code-editor@1",
+    "activity:debugging@1",
+    "activity:fill-blanks@1",
+    "activity:matching@1",
+    "activity:multi-select@1",
+    "activity:multiple-choice@1",
+    "activity:ordering@1",
+    "activity:predict-output@1",
+    "runtime:python@1",
+    "viz:dsa@1",
+    "viz:mermaid@1",
+    "viz:python-trace@1"
+  ],
+  "course_file": "course.json",
+  "project_code": "dsa01"
+}

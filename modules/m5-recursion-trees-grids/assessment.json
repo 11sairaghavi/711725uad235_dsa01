@@ -1,0 +1,36 @@
+{
+  "id": "m5-check",
+  "title": "Recursion, trees and grids checkpoint",
+  "description": "Read trees, compare DFS and BFS, and find a tree's depth recursively.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": null,
+  "shuffle_questions": true,
+  "questions": [
+    {
+      "activity_id": "m5-check-leaf",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m5-check-queue",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m5-check-depth",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m5-predict-countdown",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m5-max-depth",
+      "points": 30,
+      "required": true
+    }
+  ]
+}

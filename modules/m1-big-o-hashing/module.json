@@ -1,0 +1,83 @@
+{
+  "id": "m1-big-o-hashing",
+  "title": "Big-O, arrays and hashing",
+  "description": "What Big-O means, read from loops: O(1), O(n) and O(n²). Then the first pattern: a dict or set that remembers what you have seen, so one loop does the work of two. Problems: Contains Duplicate, Two Sum, and Valid Anagram.",
+  "order": 1,
+  "estimated_minutes": 60,
+  "xp_reward": 100,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Explain Big-O as how the work grows when the input grows",
+    "Read O(1), O(n) and O(n²) from the loops in a function",
+    "Explain why `in` is slow on a list but fast on a set or dict",
+    "Replace a nested loop with a set or dict that remembers what was seen",
+    "Solve Contains Duplicate and Two Sum: brute force first, then in O(n)"
+  ],
+  "skills": [
+    "big-o",
+    "hashing"
+  ],
+  "prerequisites": [],
+  "levels": [
+    {
+      "activity": "m1-doubling",
+      "learn": "learn/01-what-big-o-means.md",
+      "story": {
+        "title": "The slow sign-up page",
+        "scenario": "The college tech fest opens registrations tomorrow. Last year the sign-up page worked fine with 200 students, then froze when 5,000 signed up in an hour.\n\nNothing was broken. The code simply did far more work as the list grew.",
+        "context": "Big-O is the word for how the work grows as the input grows.",
+        "task": "Pick how the work grows when the list doubles."
+      }
+    },
+    {
+      "activity": "m1-predict-steps",
+      "learn": "learn/02-loops-and-big-o.md"
+    },
+    {
+      "activity": "m1-match-big-o"
+    },
+    {
+      "activity": "m1-in-set",
+      "learn": "learn/03-list-vs-set.md"
+    },
+    {
+      "activity": "m1-contains-duplicate",
+      "learn": "learn/04-contains-duplicate.md",
+      "story": {
+        "title": "Signed up twice?",
+        "scenario": "Some students pressed Register twice, and the fest team wants to know if any roll number appears more than once.",
+        "context": "This is the first pattern of the day: a set remembers what you have already seen.",
+        "task": "Write contains_duplicate(), first by brute force, then with a set."
+      }
+    },
+    {
+      "activity": "m1-fix-duplicate"
+    },
+    {
+      "activity": "m1-order-two-sum",
+      "learn": "learn/05-two-sum.md"
+    },
+    {
+      "activity": "m1-two-sum",
+      "story": {
+        "title": "Two tickets, one budget",
+        "scenario": "A student has exactly 900 rupees and wants two different workshop tickets that cost exactly that much together.",
+        "task": "Write two_sum(): find the two prices that add up to the target."
+      }
+    },
+    {
+      "activity": "m1-valid-anagram",
+      "learn": "learn/06-going-further-anagram.md"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m1-contains-duplicate",
+      "m1-two-sum"
+    ]
+  }
+}

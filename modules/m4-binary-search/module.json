@@ -1,0 +1,74 @@
+{
+  "id": "m4-binary-search",
+  "title": "Binary search",
+  "description": "Halving the search space: the guessing game, iterative binary search with low, mid and high, and why it takes O(log n) steps. Problems: Binary Search, First Bad Version, and Search Insert Position.",
+  "order": 4,
+  "estimated_minutes": 60,
+  "xp_reward": 100,
+  "difficulty": "intermediate",
+  "learning_objectives": [
+    "Explain why binary search needs a sorted list",
+    "Write an iterative binary search with low, mid and high",
+    "Explain why halving takes O(log n) steps, and estimate them for a given n",
+    "Find the first position where a condition becomes true (First Bad Version)",
+    "Return the insert position when the target is missing"
+  ],
+  "skills": [
+    "binary-search"
+  ],
+  "prerequisites": [
+    "m3-stack-queue"
+  ],
+  "levels": [
+    {
+      "activity": "m4-needs-sorted",
+      "learn": "learn/01-halving.md",
+      "story": {
+        "title": "Guess my number",
+        "scenario": "At the fest's games stall, a volunteer thinks of a number from 1 to 100 and answers only \"higher\" or \"lower\". The winner, a first-year student, always gets it in 7 guesses or fewer.\n\nThe trick: guess the middle, every time.",
+        "context": "Each guess throws away half of what is left.",
+        "task": "Pick what binary search needs from the list."
+      }
+    },
+    {
+      "activity": "m4-log-steps",
+      "learn": "learn/02-why-log-n.md"
+    },
+    {
+      "activity": "m4-predict-mids",
+      "learn": "learn/03-binary-search-loop.md"
+    },
+    {
+      "activity": "m4-order-binary-search"
+    },
+    {
+      "activity": "m4-binary-search"
+    },
+    {
+      "activity": "m4-fix-binary-search"
+    },
+    {
+      "activity": "m4-first-bad",
+      "learn": "learn/04-first-bad-version.md",
+      "story": {
+        "title": "Which release broke it?",
+        "scenario": "The fest app has had hundreds of releases. Somewhere along the way, the login button stopped working, and every release since is broken too. Testing one release takes ten minutes.",
+        "task": "Find the first bad version with as few tests as possible."
+      }
+    },
+    {
+      "activity": "m4-search-insert",
+      "learn": "learn/05-going-further-insert-position.md"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m4-binary-search",
+      "m4-first-bad"
+    ]
+  }
+}

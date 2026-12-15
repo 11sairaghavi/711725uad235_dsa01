@@ -1,0 +1,78 @@
+{
+  "id": "m3-stack-queue",
+  "title": "Stack and queue",
+  "description": "Last in, first out and first in, first out, with real examples. A Python list as a stack and collections.deque as a queue. Problems: Valid Parentheses, Queue using Stacks, and Min Stack.",
+  "order": 3,
+  "estimated_minutes": 60,
+  "xp_reward": 100,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Explain LIFO and FIFO with everyday examples",
+    "Use a list as a stack: append, pop and peek with [-1]",
+    "Use collections.deque as a queue: append and popleft",
+    "Explain why list.pop(0) is O(n) and deque.popleft() is O(1)",
+    "Check matching brackets with a stack",
+    "Build a queue from two stacks"
+  ],
+  "skills": [
+    "stack-queue"
+  ],
+  "prerequisites": [
+    "m2-pointers-window"
+  ],
+  "levels": [
+    {
+      "activity": "m3-real-life",
+      "learn": "learn/01-lifo-and-fifo.md",
+      "story": {
+        "title": "Undo and the canteen line",
+        "scenario": "Two complaints reach the tech fest app team. The poster editor's Undo removes the wrong change, and the canteen's online orders are cooked newest first, so early orders go cold.\n\nBoth bugs come from handling items in the wrong order.",
+        "context": "A stack handles the newest item first. A queue handles the oldest first.",
+        "task": "Pick the things that work last in, first out."
+      }
+    },
+    {
+      "activity": "m3-match-ops",
+      "learn": "learn/02-stack-and-queue-in-python.md"
+    },
+    {
+      "activity": "m3-predict-stack"
+    },
+    {
+      "activity": "m3-predict-queue"
+    },
+    {
+      "activity": "m3-fix-queue"
+    },
+    {
+      "activity": "m3-fill-parentheses",
+      "learn": "learn/03-valid-parentheses.md",
+      "story": {
+        "title": "Brackets in the formula box",
+        "scenario": "The fest's scoring sheet lets judges type formulas such as {(a+b)*[c-d]}. A missing bracket crashes the sheet, so it must check the brackets first.",
+        "task": "Complete the stack that checks brackets."
+      }
+    },
+    {
+      "activity": "m3-valid-parentheses"
+    },
+    {
+      "activity": "m3-queue-stacks",
+      "learn": "learn/04-queue-using-stacks.md"
+    },
+    {
+      "activity": "m3-min-stack",
+      "learn": "learn/05-going-further-min-stack.md"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m3-valid-parentheses",
+      "m3-queue-stacks"
+    ]
+  }
+}

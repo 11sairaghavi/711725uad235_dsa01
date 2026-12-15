@@ -1,0 +1,235 @@
+{
+  "description": "A binary tree with root 3. Its children are 9 and 20, and 20 has children 15 and 7. The leaves 9, 15 and 7 each have depth 1. Node 20 has depth 1 + max(1, 1) = 2, and the root has depth 1 + max(1, 2) = 3.",
+  "structures": [
+    {
+      "id": "t",
+      "kind": "binary-tree",
+      "label": "Tree"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "3 is the root: the top node, with no parent.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "root": "n3",
+          "nodes": [
+            {
+              "id": "n3",
+              "value": 3,
+              "left": "n9",
+              "right": "n20"
+            },
+            {
+              "id": "n9",
+              "value": 9,
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "n20",
+              "value": 20,
+              "left": "n15",
+              "right": "n7"
+            },
+            {
+              "id": "n15",
+              "value": 15,
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "n7",
+              "value": 7,
+              "left": null,
+              "right": null
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "t/n3"
+      ]
+    },
+    {
+      "caption": "9 and 20 are children of 3.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "root": "n3",
+          "nodes": [
+            {
+              "id": "n3",
+              "value": 3,
+              "left": "n9",
+              "right": "n20"
+            },
+            {
+              "id": "n9",
+              "value": 9,
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "n20",
+              "value": 20,
+              "left": "n15",
+              "right": "n7"
+            },
+            {
+              "id": "n15",
+              "value": 15,
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "n7",
+              "value": 7,
+              "left": null,
+              "right": null
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "t/n9",
+        "t/n20"
+      ]
+    },
+    {
+      "caption": "9, 15 and 7 have no children: they are leaves. Each leaf has depth 1.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "root": "n3",
+          "nodes": [
+            {
+              "id": "n3",
+              "value": 3,
+              "left": "n9",
+              "right": "n20"
+            },
+            {
+              "id": "n9",
+              "value": 9,
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "n20",
+              "value": 20,
+              "left": "n15",
+              "right": "n7"
+            },
+            {
+              "id": "n15",
+              "value": 15,
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "n7",
+              "value": 7,
+              "left": null,
+              "right": null
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "t/n9",
+        "t/n15",
+        "t/n7"
+      ]
+    },
+    {
+      "caption": "depth(20) = 1 + max(depth(15), depth(7)) = 1 + max(1, 1) = 2.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "root": "n3",
+          "nodes": [
+            {
+              "id": "n3",
+              "value": 3,
+              "left": "n9",
+              "right": "n20"
+            },
+            {
+              "id": "n9",
+              "value": 9,
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "n20",
+              "value": 20,
+              "left": "n15",
+              "right": "n7"
+            },
+            {
+              "id": "n15",
+              "value": 15,
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "n7",
+              "value": 7,
+              "left": null,
+              "right": null
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "t/n20"
+      ]
+    },
+    {
+      "caption": "depth(3) = 1 + max(depth(9), depth(20)) = 1 + max(1, 2) = 3. The answer is 3.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "root": "n3",
+          "nodes": [
+            {
+              "id": "n3",
+              "value": 3,
+              "left": "n9",
+              "right": "n20"
+            },
+            {
+              "id": "n9",
+              "value": 9,
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "n20",
+              "value": 20,
+              "left": "n15",
+              "right": "n7"
+            },
+            {
+              "id": "n15",
+              "value": 15,
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "n7",
+              "value": 7,
+              "left": null,
+              "right": null
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "t/n3"
+      ]
+    }
+  ]
+}

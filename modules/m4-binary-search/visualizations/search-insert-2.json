@@ -1,0 +1,95 @@
+{
+  "description": "Search Insert Position for 2 in [1, 3, 5, 6]. The middle 3 is too big, so high moves to 0. The middle 1 is too small, so low moves to 1. Now low is past high and the search stops: 2 belongs at index 1, which is low.",
+  "structures": [
+    {
+      "id": "nums",
+      "kind": "array",
+      "label": "nums, target 2"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "low = 0, high = 3.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            1,
+            3,
+            5,
+            6
+          ],
+          "pointers": {
+            "low": 0,
+            "high": 3
+          }
+        }
+      }
+    },
+    {
+      "caption": "mid = 1. nums[1] is 3, bigger than 2: high = 0.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            1,
+            3,
+            5,
+            6
+          ],
+          "pointers": {
+            "low": 0,
+            "mid": 1,
+            "high": 3
+          }
+        }
+      },
+      "highlight": [
+        "nums/1"
+      ]
+    },
+    {
+      "caption": "mid = 0. nums[0] is 1, smaller than 2: low = 1.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            1,
+            3,
+            5,
+            6
+          ],
+          "pointers": {
+            "low": 0,
+            "mid": 0,
+            "high": 0
+          }
+        }
+      },
+      "highlight": [
+        "nums/0"
+      ]
+    },
+    {
+      "caption": "low = 1 is past high = 0: stop. 2 is not here, and it belongs at index low = 1, between 1 and 3.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            1,
+            3,
+            5,
+            6
+          ],
+          "pointers": {
+            "low": 1,
+            "high": 0
+          }
+        }
+      },
+      "highlight": [
+        "nums/1"
+      ]
+    }
+  ]
+}

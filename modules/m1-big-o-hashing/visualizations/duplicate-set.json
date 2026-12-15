@@ -1,0 +1,157 @@
+{
+  "description": "Contains Duplicate with a set on [4, 1, 7, 1]. Pointer i walks the list once. Each number is checked against the set of numbers seen, then added. At i = 3 the number 1 is already in the set, so there is a duplicate. One look per item: O(n).",
+  "structures": [
+    {
+      "id": "nums",
+      "kind": "array",
+      "label": "nums"
+    },
+    {
+      "id": "seen",
+      "kind": "hash-map",
+      "label": "seen (a set)"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "i = 0: is 4 in seen? No. Add 4.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            4,
+            1,
+            7,
+            1
+          ],
+          "pointers": {
+            "i": 0
+          }
+        },
+        "seen": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": 4,
+              "value": "✓"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "nums/0",
+        "seen/4"
+      ]
+    },
+    {
+      "caption": "i = 1: is 1 in seen? No. Add 1.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            4,
+            1,
+            7,
+            1
+          ],
+          "pointers": {
+            "i": 1
+          }
+        },
+        "seen": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": 4,
+              "value": "✓"
+            },
+            {
+              "key": 1,
+              "value": "✓"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "nums/1",
+        "seen/1"
+      ]
+    },
+    {
+      "caption": "i = 2: is 7 in seen? No. Add 7.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            4,
+            1,
+            7,
+            1
+          ],
+          "pointers": {
+            "i": 2
+          }
+        },
+        "seen": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": 4,
+              "value": "✓"
+            },
+            {
+              "key": 1,
+              "value": "✓"
+            },
+            {
+              "key": 7,
+              "value": "✓"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "nums/2",
+        "seen/7"
+      ]
+    },
+    {
+      "caption": "i = 3: is 1 in seen? Yes: return True. 4 looks in total, each O(1): O(n).",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            4,
+            1,
+            7,
+            1
+          ],
+          "pointers": {
+            "i": 3
+          }
+        },
+        "seen": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": 4,
+              "value": "✓"
+            },
+            {
+              "key": 1,
+              "value": "✓"
+            },
+            {
+              "key": 7,
+              "value": "✓"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "nums/3",
+        "seen/1"
+      ]
+    }
+  ]
+}

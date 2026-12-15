@@ -1,0 +1,36 @@
+{
+  "id": "m4-check",
+  "title": "Binary search checkpoint",
+  "description": "Count binary search steps, spot where it applies, and write it.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": null,
+  "shuffle_questions": true,
+  "questions": [
+    {
+      "activity_id": "m4-check-1024",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m4-check-clue",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m4-check-insert",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m4-needs-sorted",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m4-binary-search",
+      "points": 30,
+      "required": true
+    }
+  ]
+}

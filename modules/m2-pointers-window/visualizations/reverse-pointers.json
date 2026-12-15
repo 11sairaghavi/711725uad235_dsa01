@@ -1,0 +1,110 @@
+{
+  "description": "Reversing [d, r, a, w] in place with two pointers. left starts at 0 and right at 3. They swap d and w, step inward, swap r and a, and step inward again. Now left is past right, so the loop stops with [w, a, r, d].",
+  "structures": [
+    {
+      "id": "letters",
+      "kind": "array",
+      "label": "letters"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "left = 0, right = 3.",
+      "state": {
+        "letters": {
+          "kind": "array",
+          "items": [
+            "d",
+            "r",
+            "a",
+            "w"
+          ],
+          "pointers": {
+            "left": 0,
+            "right": 3
+          }
+        }
+      }
+    },
+    {
+      "caption": "Swap the items at left and right: d and w.",
+      "state": {
+        "letters": {
+          "kind": "array",
+          "items": [
+            "w",
+            "r",
+            "a",
+            "d"
+          ],
+          "pointers": {
+            "left": 0,
+            "right": 3
+          }
+        }
+      },
+      "highlight": [
+        "letters/0",
+        "letters/3"
+      ]
+    },
+    {
+      "caption": "Move inward: left = 1, right = 2.",
+      "state": {
+        "letters": {
+          "kind": "array",
+          "items": [
+            "w",
+            "r",
+            "a",
+            "d"
+          ],
+          "pointers": {
+            "left": 1,
+            "right": 2
+          }
+        }
+      }
+    },
+    {
+      "caption": "Swap r and a.",
+      "state": {
+        "letters": {
+          "kind": "array",
+          "items": [
+            "w",
+            "a",
+            "r",
+            "d"
+          ],
+          "pointers": {
+            "left": 1,
+            "right": 2
+          }
+        }
+      },
+      "highlight": [
+        "letters/1",
+        "letters/2"
+      ]
+    },
+    {
+      "caption": "Move inward: left = 2, right = 1. left < right is false, so stop. Reversed in n/2 swaps, no extra list.",
+      "state": {
+        "letters": {
+          "kind": "array",
+          "items": [
+            "w",
+            "a",
+            "r",
+            "d"
+          ],
+          "pointers": {
+            "left": 2,
+            "right": 1
+          }
+        }
+      }
+    }
+  ]
+}

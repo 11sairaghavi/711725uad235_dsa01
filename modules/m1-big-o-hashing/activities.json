@@ -1,0 +1,438 @@
+[
+  {
+    "id": "m1-doubling",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "How the work grows",
+    "prompt": "A function looks at **every item** of a list exactly once. The list grows from 1,000 items to 2,000 items. About how much more work does the function do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The same amount",
+        "explanation": "That would be O(1): work that does not depend on the size."
+      },
+      {
+        "id": "b",
+        "text": "About twice as much",
+        "explanation": "Right: the work grows in step with n. That is O(n)."
+      },
+      {
+        "id": "c",
+        "text": "About four times as much",
+        "explanation": "Four times is what O(n²) does when n doubles."
+      },
+      {
+        "id": "d",
+        "text": "About 1,000 times as much",
+        "explanation": "Nothing in one pass over the list grows that fast."
+      }
+    ],
+    "correct_option": "b",
+    "hints": [
+      "One look per item. How many items are there now?"
+    ]
+  },
+  {
+    "id": "m1-predict-steps",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: count the steps",
+    "prompt": "This program counts the steps of one loop, then of a loop inside a loop, for `n = 5`. What does it print? Write each number on its own line.",
+    "language": "python",
+    "code": "n = 5\n\nsteps = 0\nfor i in range(n):\n    steps += 1\nprint(steps)\n\nsteps = 0\nfor i in range(n):\n    for j in range(n):\n        steps += 1\nprint(steps)",
+    "expected_output": "5\n25",
+    "hints": [
+      "The first loop runs once per value of `i`.",
+      "In the second, the inner loop runs `n` times **for each** `i`: n × n."
+    ]
+  },
+  {
+    "id": "m1-match-big-o",
+    "type": "matching",
+    "version": 1,
+    "title": "Match the Big-O",
+    "prompt": "Match each piece of code to its Big-O. `nums` is a list of `n` numbers.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "`print(nums[0])`"
+      },
+      {
+        "id": "l2",
+        "text": "`for x in nums:` adding each `x` to a total"
+      },
+      {
+        "id": "l3",
+        "text": "a `for` loop over `nums` inside another `for` loop over `nums`"
+      },
+      {
+        "id": "l4",
+        "text": "two `for` loops over `nums`, one **after** the other"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "O(1): the same work for any size"
+      },
+      {
+        "id": "r3",
+        "text": "O(n²): every item meets every item"
+      },
+      {
+        "id": "r2",
+        "text": "O(n): one pass over the list"
+      },
+      {
+        "id": "r4",
+        "text": "O(n) as well: n + n steps still grows in a straight line"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ],
+    "hints": [
+      "Count how many times the innermost line runs when the list has n items.",
+      "Loops one after another add (n + n). Loops one inside another multiply (n × n)."
+    ]
+  },
+  {
+    "id": "m1-in-set",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "List or set?",
+    "prompt": "`roll_numbers` will hold 1,000,000 roll numbers, and the program will ask `x in roll_numbers` thousands of times. Which type should `roll_numbers` be?",
+    "options": [
+      {
+        "id": "a",
+        "text": "a `list`",
+        "explanation": "`in` on a list checks the items one by one: O(n) each time."
+      },
+      {
+        "id": "b",
+        "text": "a `set`",
+        "explanation": "Right: a set finds an item by its hash, in O(1) on average, however big it is."
+      },
+      {
+        "id": "c",
+        "text": "a `tuple`",
+        "explanation": "A tuple is searched item by item, like a list."
+      },
+      {
+        "id": "d",
+        "text": "a sorted `list`",
+        "explanation": "`in` does not know the list is sorted; it still checks item by item."
+      }
+    ],
+    "correct_option": "b",
+    "hints": [
+      "Which structure jumps straight to the item instead of walking the list?"
+    ]
+  },
+  {
+    "id": "m1-contains-duplicate",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Contains Duplicate",
+    "prompt": "**Contains Duplicate** (LeetCode 217). Write `contains_duplicate(nums)`: return `True` if any value appears at least twice in the list, and `False` if every value is different.\n\nGet it right first, even with two loops. Then make it fast with a set: one test uses a list of 200,000 numbers.\n\n```\ncontains_duplicate([1, 2, 3, 1])  ->  True\ncontains_duplicate([1, 2, 3, 4])  ->  False\n```",
+    "language": "python",
+    "starter_code": "def contains_duplicate(nums):\n    # Brute force: compare every pair of items          -> O(n²)\n    # Better: remember the numbers you have seen in a set -> O(n)\n    return False\n\n\nprint(contains_duplicate([1, 2, 3, 1]))\nprint(contains_duplicate([1, 2, 3, 4]))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The two examples",
+        "stdin": "",
+        "expected": {
+          "stdout": "True\nFalse"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "More lists",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert contains_duplicate([]) is False, \"an empty list has no duplicates\"\nassert contains_duplicate([7]) is False\nassert contains_duplicate([1, 1, 1, 3, 3, 4, 3, 2, 4, 2]) is True\nassert contains_duplicate([5, 9, 2, 8, 9]) is True"
+      },
+      {
+        "id": "t3",
+        "name": "Fast on 200,000 numbers",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "timeout_ms": 10000,
+        "check": "nums = list(range(200000))\nassert contains_duplicate(nums) is False\nnums.append(123)\nassert contains_duplicate(nums) is True"
+      }
+    ],
+    "hints": [
+      "Brute force: for each index `i`, check every later index `j`. That is right, but O(n²).",
+      "Better: make `seen = set()`. For each number, if it is already `in seen`, you found a duplicate.",
+      "Otherwise `seen.add(num)` and carry on. If the loop ends, return `False`."
+    ]
+  },
+  {
+    "id": "m1-fix-duplicate",
+    "type": "debugging",
+    "version": 1,
+    "title": "Debug: always a duplicate",
+    "prompt": "This `contains_duplicate` answers `True` even for `[1, 2, 3]`, where every number is different. Find the bug and fix it, so the program prints `False` and then `True`.",
+    "language": "python",
+    "starter_code": "def contains_duplicate(nums):\n    seen = set()\n    for num in nums:\n        seen.add(num)\n        if num in seen:\n            return True\n    return False\n\n\nprint(contains_duplicate([1, 2, 3]))\nprint(contains_duplicate([1, 2, 1]))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints False then True",
+        "stdin": "",
+        "expected": {
+          "stdout": "False\nTrue"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Other lists",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert contains_duplicate([]) is False\nassert contains_duplicate([4, 5, 6, 4]) is True\nassert contains_duplicate([9, 8, 7]) is False"
+      }
+    ],
+    "hints": [
+      "Read the loop body one line at a time for the first number, 1. What is in `seen` when the `if` runs?",
+      "The number is added **before** it is checked, so it always finds itself. Check first, then add."
+    ]
+  },
+  {
+    "id": "m1-order-two-sum",
+    "type": "ordering",
+    "version": 1,
+    "title": "Order: one-pass Two Sum",
+    "prompt": "Put the lines in order to make the one-pass Two Sum. `seen` maps each number already visited to its index. Look for the partner **before** you store the current number.",
+    "items": [
+      {
+        "id": "i3",
+        "text": "    for i, num in enumerate(nums):"
+      },
+      {
+        "id": "i8",
+        "text": "    return []"
+      },
+      {
+        "id": "i4",
+        "text": "        need = target - num"
+      },
+      {
+        "id": "i7",
+        "text": "        seen[num] = i"
+      },
+      {
+        "id": "i2",
+        "text": "    seen = {}"
+      },
+      {
+        "id": "i6",
+        "text": "            return [seen[need], i]"
+      },
+      {
+        "id": "i5",
+        "text": "        if need in seen:"
+      },
+      {
+        "id": "i1",
+        "text": "def two_sum(nums, target):"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8"
+    ],
+    "language": "python",
+    "hints": [
+      "The dict is created once, before the loop.",
+      "Inside the loop: work out `need`, check for it, and only then store `num`."
+    ]
+  },
+  {
+    "id": "m1-two-sum",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Two Sum",
+    "prompt": "**Two Sum** (LeetCode 1). Write `two_sum(nums, target)`: return the indexes of the two numbers that add up to `target`, smaller index first. There is always exactly one answer, and you may not use the same item twice.\n\n```\ntwo_sum([2, 7, 11, 15], 9)  ->  [0, 1]     because 2 + 7 = 9\ntwo_sum([3, 2, 4], 6)       ->  [1, 2]\ntwo_sum([3, 3], 6)          ->  [0, 1]\n```\n\nBrute force tries every pair: O(n²). The better way keeps a dict of numbers seen so far and their indexes: O(n). One test uses 50,000 numbers.",
+    "language": "python",
+    "starter_code": "def two_sum(nums, target):\n    # Return [i, j] with nums[i] + nums[j] == target and i < j.\n    return []\n\n\nprint(two_sum([2, 7, 11, 15], 9))\nprint(two_sum([3, 2, 4], 6))\nprint(two_sum([3, 3], 6))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The three examples",
+        "stdin": "",
+        "expected": {
+          "stdout": "[0, 1]\n[1, 2]\n[0, 1]"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "More lists",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert two_sum([1, 5, 9, 14], 23) == [2, 3]\nassert two_sum([-3, 4, 3, 90], 0) == [0, 2]\nassert two_sum([5, 1, 5], 10) == [0, 2]"
+      },
+      {
+        "id": "t3",
+        "name": "Fast on 50,000 numbers",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "timeout_ms": 10000,
+        "check": "nums = list(range(1, 50001))\nassert two_sum(nums, 99999) == [49998, 49999]"
+      }
+    ],
+    "hints": [
+      "Brute force: two loops, `i` and then `j` from `i + 1`. Return `[i, j]` when they add up to `target`.",
+      "Better: for each number, the partner you **need** is `target - num`. Have you seen it already?",
+      "Keep `seen = {}` mapping number to index. Check `need in seen` first, then store `seen[num] = i`."
+    ]
+  },
+  {
+    "id": "m1-valid-anagram",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Going further: Valid Anagram",
+    "prompt": "**Valid Anagram** (LeetCode 242). Two words are anagrams when they use exactly the same letters, the same number of times: `listen` and `silent`. Write `is_anagram(s, t)` that returns `True` or `False`.\n\n```\nis_anagram(\"anagram\", \"nagaram\")  ->  True\nis_anagram(\"rat\", \"car\")          ->  False\n```\n\nSorting both words works in O(n log n). Counting letters with a dict works in O(n). Try the counting way.",
+    "language": "python",
+    "starter_code": "def is_anagram(s, t):\n    # Count each letter of s, then take away each letter of t.\n    return False\n\n\nprint(is_anagram(\"anagram\", \"nagaram\"))\nprint(is_anagram(\"rat\", \"car\"))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The two examples",
+        "stdin": "",
+        "expected": {
+          "stdout": "True\nFalse"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Tricky pairs",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert is_anagram(\"listen\", \"silent\") is True\nassert is_anagram(\"ab\", \"a\") is False, \"different lengths cannot be anagrams\"\nassert is_anagram(\"aab\", \"abb\") is False, \"same letters, different counts\"\nassert is_anagram(\"\", \"\") is True"
+      }
+    ],
+    "hints": [
+      "If the lengths differ, the answer is `False` straight away.",
+      "Build `counts = {}`: for each letter in `s`, `counts[ch] = counts.get(ch, 0) + 1`.",
+      "For each letter in `t`, subtract 1. If a count would go below 0, or the letter is missing, return `False`."
+    ]
+  },
+  {
+    "id": "m1-check-dominant",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: the biggest term wins",
+    "prompt": "What is the Big-O of this function, for a list of `n` numbers?\n\n```python\ndef report(nums):\n    for x in nums:\n        print(x)\n    for x in nums:\n        for y in nums:\n            print(x * y)\n```",
+    "options": [
+      {
+        "id": "a",
+        "text": "O(n)",
+        "explanation": "The second part is a loop inside a loop."
+      },
+      {
+        "id": "b",
+        "text": "O(n²)",
+        "explanation": "Right: n + n² steps. For big n the n² part is all that matters, so we write O(n²)."
+      },
+      {
+        "id": "c",
+        "text": "O(2n)",
+        "explanation": "Big-O drops constant factors, and this ignores the nested loop."
+      },
+      {
+        "id": "d",
+        "text": "O(1)",
+        "explanation": "The work clearly depends on n."
+      }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "m1-check-structure",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: one pass is enough",
+    "prompt": "You must find the **first** name that appears twice in a long list of sign-ups, in one pass. What should you keep as you go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "a set of the names seen so far",
+        "explanation": "Right: `name in seen` is O(1), so one pass is O(n)."
+      },
+      {
+        "id": "b",
+        "text": "a list of the names seen so far",
+        "explanation": "`name in seen_list` walks the list each time, which makes the pass O(n²)."
+      },
+      {
+        "id": "c",
+        "text": "nothing: compare every pair of names",
+        "explanation": "That is the brute force, O(n²)."
+      },
+      {
+        "id": "d",
+        "text": "a sorted copy of the list",
+        "explanation": "Sorting loses the order, so you cannot tell which repeat came first."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m1-check-count",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Checkpoint: counting with a dict",
+    "prompt": "What does this program print?",
+    "language": "python",
+    "code": "counts = {}\nfor ch in \"banana\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts[\"a\"], counts[\"n\"], len(counts))",
+    "expected_output": "3 2 3",
+    "hints": [
+      "`get(ch, 0)` gives 0 the first time a letter is seen.",
+      "`len(counts)` is the number of different letters."
+    ]
+  }
+]

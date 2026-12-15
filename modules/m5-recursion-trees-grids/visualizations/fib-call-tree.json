@@ -1,0 +1,900 @@
+{
+  "description": "The calls made by fib(4), growing as a tree. Each call appears when it starts and shows its answer when it returns. fib(4) calls fib(3) and fib(2); fib(3) calls fib(2) and fib(1); each fib(2) calls fib(1) and fib(0). fib(2) is worked out twice, and the answer, 3, comes after 9 calls.",
+  "structures": [
+    {
+      "id": "t",
+      "kind": "binary-tree",
+      "label": "Calls of fib(4)"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Call fib(4). It needs fib(3) and fib(2).",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4)",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f4"
+      ]
+    },
+    {
+      "caption": "fib(4) calls fib(3) first.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4)",
+              "left": "f3",
+              "right": null
+            },
+            {
+              "id": "f3",
+              "value": "fib(3)",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f3"
+      ]
+    },
+    {
+      "caption": "fib(3) calls fib(2).",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4)",
+              "left": "f3",
+              "right": null
+            },
+            {
+              "id": "f3",
+              "value": "fib(3)",
+              "left": "f2a",
+              "right": null
+            },
+            {
+              "id": "f2a",
+              "value": "fib(2)",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f2a"
+      ]
+    },
+    {
+      "caption": "fib(2) calls fib(1).",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4)",
+              "left": "f3",
+              "right": null
+            },
+            {
+              "id": "f3",
+              "value": "fib(3)",
+              "left": "f2a",
+              "right": null
+            },
+            {
+              "id": "f2a",
+              "value": "fib(2)",
+              "left": "f1a",
+              "right": null
+            },
+            {
+              "id": "f1a",
+              "value": "fib(1)",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f1a"
+      ]
+    },
+    {
+      "caption": "fib(1) is a base case: it returns 1.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4)",
+              "left": "f3",
+              "right": null
+            },
+            {
+              "id": "f3",
+              "value": "fib(3)",
+              "left": "f2a",
+              "right": null
+            },
+            {
+              "id": "f2a",
+              "value": "fib(2)",
+              "left": "f1a",
+              "right": null
+            },
+            {
+              "id": "f1a",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f1a"
+      ]
+    },
+    {
+      "caption": "fib(2) calls fib(0).",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4)",
+              "left": "f3",
+              "right": null
+            },
+            {
+              "id": "f3",
+              "value": "fib(3)",
+              "left": "f2a",
+              "right": null
+            },
+            {
+              "id": "f2a",
+              "value": "fib(2)",
+              "left": "f1a",
+              "right": "f0a"
+            },
+            {
+              "id": "f1a",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f0a",
+              "value": "fib(0)",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f0a"
+      ]
+    },
+    {
+      "caption": "fib(0) is a base case: it returns 0.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4)",
+              "left": "f3",
+              "right": null
+            },
+            {
+              "id": "f3",
+              "value": "fib(3)",
+              "left": "f2a",
+              "right": null
+            },
+            {
+              "id": "f2a",
+              "value": "fib(2)",
+              "left": "f1a",
+              "right": "f0a"
+            },
+            {
+              "id": "f1a",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f0a",
+              "value": "fib(0) = 0",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f0a"
+      ]
+    },
+    {
+      "caption": "fib(2) returns 1 + 0 = 1.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4)",
+              "left": "f3",
+              "right": null
+            },
+            {
+              "id": "f3",
+              "value": "fib(3)",
+              "left": "f2a",
+              "right": null
+            },
+            {
+              "id": "f2a",
+              "value": "fib(2) = 1",
+              "left": "f1a",
+              "right": "f0a"
+            },
+            {
+              "id": "f1a",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f0a",
+              "value": "fib(0) = 0",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f2a"
+      ]
+    },
+    {
+      "caption": "fib(3) now calls fib(1).",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4)",
+              "left": "f3",
+              "right": null
+            },
+            {
+              "id": "f3",
+              "value": "fib(3)",
+              "left": "f2a",
+              "right": "f1b"
+            },
+            {
+              "id": "f2a",
+              "value": "fib(2) = 1",
+              "left": "f1a",
+              "right": "f0a"
+            },
+            {
+              "id": "f1a",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f0a",
+              "value": "fib(0) = 0",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f1b",
+              "value": "fib(1)",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f1b"
+      ]
+    },
+    {
+      "caption": "fib(1) returns 1.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4)",
+              "left": "f3",
+              "right": null
+            },
+            {
+              "id": "f3",
+              "value": "fib(3)",
+              "left": "f2a",
+              "right": "f1b"
+            },
+            {
+              "id": "f2a",
+              "value": "fib(2) = 1",
+              "left": "f1a",
+              "right": "f0a"
+            },
+            {
+              "id": "f1a",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f0a",
+              "value": "fib(0) = 0",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f1b",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f1b"
+      ]
+    },
+    {
+      "caption": "fib(3) returns 1 + 1 = 2.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4)",
+              "left": "f3",
+              "right": null
+            },
+            {
+              "id": "f3",
+              "value": "fib(3) = 2",
+              "left": "f2a",
+              "right": "f1b"
+            },
+            {
+              "id": "f2a",
+              "value": "fib(2) = 1",
+              "left": "f1a",
+              "right": "f0a"
+            },
+            {
+              "id": "f1a",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f0a",
+              "value": "fib(0) = 0",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f1b",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f3"
+      ]
+    },
+    {
+      "caption": "fib(4) now calls fib(2), which was already worked out on the left. The work is repeated.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4)",
+              "left": "f3",
+              "right": "f2b"
+            },
+            {
+              "id": "f3",
+              "value": "fib(3) = 2",
+              "left": "f2a",
+              "right": "f1b"
+            },
+            {
+              "id": "f2a",
+              "value": "fib(2) = 1",
+              "left": "f1a",
+              "right": "f0a"
+            },
+            {
+              "id": "f1a",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f0a",
+              "value": "fib(0) = 0",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f1b",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f2b",
+              "value": "fib(2)",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f2b"
+      ]
+    },
+    {
+      "caption": "fib(2) calls fib(1) again.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4)",
+              "left": "f3",
+              "right": "f2b"
+            },
+            {
+              "id": "f3",
+              "value": "fib(3) = 2",
+              "left": "f2a",
+              "right": "f1b"
+            },
+            {
+              "id": "f2a",
+              "value": "fib(2) = 1",
+              "left": "f1a",
+              "right": "f0a"
+            },
+            {
+              "id": "f1a",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f0a",
+              "value": "fib(0) = 0",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f1b",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f2b",
+              "value": "fib(2)",
+              "left": "f1c",
+              "right": null
+            },
+            {
+              "id": "f1c",
+              "value": "fib(1)",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f1c"
+      ]
+    },
+    {
+      "caption": "fib(1) returns 1.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4)",
+              "left": "f3",
+              "right": "f2b"
+            },
+            {
+              "id": "f3",
+              "value": "fib(3) = 2",
+              "left": "f2a",
+              "right": "f1b"
+            },
+            {
+              "id": "f2a",
+              "value": "fib(2) = 1",
+              "left": "f1a",
+              "right": "f0a"
+            },
+            {
+              "id": "f1a",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f0a",
+              "value": "fib(0) = 0",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f1b",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f2b",
+              "value": "fib(2)",
+              "left": "f1c",
+              "right": null
+            },
+            {
+              "id": "f1c",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f1c"
+      ]
+    },
+    {
+      "caption": "fib(2) calls fib(0) again.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4)",
+              "left": "f3",
+              "right": "f2b"
+            },
+            {
+              "id": "f3",
+              "value": "fib(3) = 2",
+              "left": "f2a",
+              "right": "f1b"
+            },
+            {
+              "id": "f2a",
+              "value": "fib(2) = 1",
+              "left": "f1a",
+              "right": "f0a"
+            },
+            {
+              "id": "f1a",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f0a",
+              "value": "fib(0) = 0",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f1b",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f2b",
+              "value": "fib(2)",
+              "left": "f1c",
+              "right": "f0b"
+            },
+            {
+              "id": "f1c",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f0b",
+              "value": "fib(0)",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f0b"
+      ]
+    },
+    {
+      "caption": "fib(0) returns 0.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4)",
+              "left": "f3",
+              "right": "f2b"
+            },
+            {
+              "id": "f3",
+              "value": "fib(3) = 2",
+              "left": "f2a",
+              "right": "f1b"
+            },
+            {
+              "id": "f2a",
+              "value": "fib(2) = 1",
+              "left": "f1a",
+              "right": "f0a"
+            },
+            {
+              "id": "f1a",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f0a",
+              "value": "fib(0) = 0",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f1b",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f2b",
+              "value": "fib(2)",
+              "left": "f1c",
+              "right": "f0b"
+            },
+            {
+              "id": "f1c",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f0b",
+              "value": "fib(0) = 0",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f0b"
+      ]
+    },
+    {
+      "caption": "fib(2) returns 1, the same answer as before.",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4)",
+              "left": "f3",
+              "right": "f2b"
+            },
+            {
+              "id": "f3",
+              "value": "fib(3) = 2",
+              "left": "f2a",
+              "right": "f1b"
+            },
+            {
+              "id": "f2a",
+              "value": "fib(2) = 1",
+              "left": "f1a",
+              "right": "f0a"
+            },
+            {
+              "id": "f1a",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f0a",
+              "value": "fib(0) = 0",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f1b",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f2b",
+              "value": "fib(2) = 1",
+              "left": "f1c",
+              "right": "f0b"
+            },
+            {
+              "id": "f1c",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f0b",
+              "value": "fib(0) = 0",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f2b"
+      ]
+    },
+    {
+      "caption": "fib(4) returns 2 + 1 = 3, after 9 calls. Bigger n repeats far more: about O(2ⁿ).",
+      "state": {
+        "t": {
+          "kind": "binary-tree",
+          "nodes": [
+            {
+              "id": "f4",
+              "value": "fib(4) = 3",
+              "left": "f3",
+              "right": "f2b"
+            },
+            {
+              "id": "f3",
+              "value": "fib(3) = 2",
+              "left": "f2a",
+              "right": "f1b"
+            },
+            {
+              "id": "f2a",
+              "value": "fib(2) = 1",
+              "left": "f1a",
+              "right": "f0a"
+            },
+            {
+              "id": "f1a",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f0a",
+              "value": "fib(0) = 0",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f1b",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f2b",
+              "value": "fib(2) = 1",
+              "left": "f1c",
+              "right": "f0b"
+            },
+            {
+              "id": "f1c",
+              "value": "fib(1) = 1",
+              "left": null,
+              "right": null
+            },
+            {
+              "id": "f0b",
+              "value": "fib(0) = 0",
+              "left": null,
+              "right": null
+            }
+          ],
+          "root": "f4"
+        }
+      },
+      "highlight": [
+        "t/f4"
+      ]
+    }
+  ]
+}

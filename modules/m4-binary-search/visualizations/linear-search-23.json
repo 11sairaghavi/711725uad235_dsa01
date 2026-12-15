@@ -1,0 +1,191 @@
+{
+  "description": "Linear search for 23 in the same sorted list of ten numbers. Pointer i checks 2, 5, 8, 12 and 16 before it reaches 23 at index 5: 6 looks, where binary search needed 3. For a million items it could need a million looks.",
+  "structures": [
+    {
+      "id": "nums",
+      "kind": "array",
+      "label": "nums, target 23"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Look 1: nums[0] is 2. Not 23, keep going.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            2,
+            5,
+            8,
+            12,
+            16,
+            23,
+            38,
+            56,
+            72,
+            91
+          ],
+          "pointers": {
+            "i": 0
+          }
+        }
+      },
+      "highlight": [
+        "nums/0"
+      ]
+    },
+    {
+      "caption": "Look 2: nums[1] is 5. Not 23, keep going.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            2,
+            5,
+            8,
+            12,
+            16,
+            23,
+            38,
+            56,
+            72,
+            91
+          ],
+          "pointers": {
+            "i": 1
+          }
+        }
+      },
+      "highlight": [
+        "nums/1"
+      ]
+    },
+    {
+      "caption": "Look 3: nums[2] is 8. Not 23, keep going.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            2,
+            5,
+            8,
+            12,
+            16,
+            23,
+            38,
+            56,
+            72,
+            91
+          ],
+          "pointers": {
+            "i": 2
+          }
+        }
+      },
+      "highlight": [
+        "nums/2"
+      ]
+    },
+    {
+      "caption": "Look 4: nums[3] is 12. Not 23, keep going.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            2,
+            5,
+            8,
+            12,
+            16,
+            23,
+            38,
+            56,
+            72,
+            91
+          ],
+          "pointers": {
+            "i": 3
+          }
+        }
+      },
+      "highlight": [
+        "nums/3"
+      ]
+    },
+    {
+      "caption": "Look 5: nums[4] is 16. Not 23, keep going.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            2,
+            5,
+            8,
+            12,
+            16,
+            23,
+            38,
+            56,
+            72,
+            91
+          ],
+          "pointers": {
+            "i": 4
+          }
+        }
+      },
+      "highlight": [
+        "nums/4"
+      ]
+    },
+    {
+      "caption": "Look 6: nums[5] is 23. Found.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            2,
+            5,
+            8,
+            12,
+            16,
+            23,
+            38,
+            56,
+            72,
+            91
+          ],
+          "pointers": {
+            "i": 5
+          }
+        }
+      },
+      "highlight": [
+        "nums/5"
+      ]
+    },
+    {
+      "caption": "6 looks for linear search, O(n). Binary search found it in 3, O(log n).",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            2,
+            5,
+            8,
+            12,
+            16,
+            23,
+            38,
+            56,
+            72,
+            91
+          ]
+        }
+      },
+      "highlight": [
+        "nums/5"
+      ]
+    }
+  ]
+}

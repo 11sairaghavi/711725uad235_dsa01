@@ -1,0 +1,36 @@
+{
+  "id": "m1-check",
+  "title": "Big-O and hashing checkpoint",
+  "description": "Read Big-O from loops, choose a set or dict, and solve Two Sum.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": null,
+  "shuffle_questions": true,
+  "questions": [
+    {
+      "activity_id": "m1-check-dominant",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m1-match-big-o",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m1-check-structure",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m1-check-count",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m1-two-sum",
+      "points": 30,
+      "required": true
+    }
+  ]
+}

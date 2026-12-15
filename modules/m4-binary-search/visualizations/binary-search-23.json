@@ -1,0 +1,168 @@
+{
+  "description": "Binary search for 23 in a sorted list of ten numbers. The first middle item, at index 4, is 16, which is too small, so low moves to 5. The next middle, at index 7, is 56, too big, so high moves to 6. The third middle, at index 5, is 23: found after three looks instead of six.",
+  "structures": [
+    {
+      "id": "nums",
+      "kind": "array",
+      "label": "nums (sorted), target 23"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "low = 0, high = 9. The whole list is still possible.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            2,
+            5,
+            8,
+            12,
+            16,
+            23,
+            38,
+            56,
+            72,
+            91
+          ],
+          "pointers": {
+            "low": 0,
+            "high": 9
+          }
+        }
+      }
+    },
+    {
+      "caption": "mid = (0 + 9) // 2 = 4. nums[4] is 16, smaller than 23, so the target is to the right.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            2,
+            5,
+            8,
+            12,
+            16,
+            23,
+            38,
+            56,
+            72,
+            91
+          ],
+          "pointers": {
+            "low": 0,
+            "mid": 4,
+            "high": 9
+          }
+        }
+      },
+      "highlight": [
+        "nums/4"
+      ]
+    },
+    {
+      "caption": "Throw away the left half: low = mid + 1 = 5.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            2,
+            5,
+            8,
+            12,
+            16,
+            23,
+            38,
+            56,
+            72,
+            91
+          ],
+          "pointers": {
+            "low": 5,
+            "high": 9
+          }
+        }
+      }
+    },
+    {
+      "caption": "mid = (5 + 9) // 2 = 7. nums[7] is 56, bigger than 23, so the target is to the left.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            2,
+            5,
+            8,
+            12,
+            16,
+            23,
+            38,
+            56,
+            72,
+            91
+          ],
+          "pointers": {
+            "low": 5,
+            "mid": 7,
+            "high": 9
+          }
+        }
+      },
+      "highlight": [
+        "nums/7"
+      ]
+    },
+    {
+      "caption": "Throw away the right part: high = mid - 1 = 6.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            2,
+            5,
+            8,
+            12,
+            16,
+            23,
+            38,
+            56,
+            72,
+            91
+          ],
+          "pointers": {
+            "low": 5,
+            "high": 6
+          }
+        }
+      }
+    },
+    {
+      "caption": "mid = (5 + 6) // 2 = 5. nums[5] is 23. Found in 3 looks; a loop from the start would need 6.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            2,
+            5,
+            8,
+            12,
+            16,
+            23,
+            38,
+            56,
+            72,
+            91
+          ],
+          "pointers": {
+            "low": 5,
+            "mid": 5,
+            "high": 6
+          }
+        }
+      },
+      "highlight": [
+        "nums/5"
+      ]
+    }
+  ]
+}

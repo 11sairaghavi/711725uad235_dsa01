@@ -1,0 +1,79 @@
+{
+  "id": "m2-pointers-window",
+  "title": "Two pointers and sliding window",
+  "description": "Two patterns for walking a list without a nested loop: two pointers that move in from both ends, and a fixed-size window that slides along. Problems: Valid Palindrome, Max Sum Subarray of Size K, and Pair with Target Sum.",
+  "order": 2,
+  "estimated_minutes": 60,
+  "xp_reward": 100,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Move two pointers in from both ends of a list until they meet",
+    "Check a palindrome with two pointers, skipping characters that do not count",
+    "Slide a window of size k by adding the new item and dropping the old one",
+    "Explain why the window is O(n) while recomputing every sum is O(n·k)",
+    "Use two pointers on a sorted list to find a pair with a target sum"
+  ],
+  "skills": [
+    "two-pointers",
+    "sliding-window"
+  ],
+  "prerequisites": [
+    "m1-big-o-hashing"
+  ],
+  "levels": [
+    {
+      "activity": "m2-predict-reverse",
+      "learn": "learn/01-two-pointers.md",
+      "story": {
+        "title": "Reading from both ends",
+        "scenario": "The tech fest has a word game: a team scores a bonus for every palindrome it finds. The judges want a checker that is quick and needs no extra copy of the word.",
+        "context": "Two pointers start at both ends and walk towards each other.",
+        "task": "Predict what two pointers do to a list."
+      }
+    },
+    {
+      "activity": "m2-palindrome-cleanup",
+      "learn": "learn/02-valid-palindrome.md"
+    },
+    {
+      "activity": "m2-valid-palindrome"
+    },
+    {
+      "activity": "m2-fix-palindrome"
+    },
+    {
+      "activity": "m2-window-clues",
+      "learn": "learn/03-sliding-window.md",
+      "story": {
+        "title": "The best three hours",
+        "scenario": "The canteen logs sales every hour. The manager asks which three hours in a row brought in the most money, so the busiest stretch can get extra staff.",
+        "context": "Consecutive items of a fixed size are a window. Slide it instead of re-adding everything.",
+        "task": "Pick the problems a sliding window solves."
+      }
+    },
+    {
+      "activity": "m2-fill-window"
+    },
+    {
+      "activity": "m2-max-sum-k",
+      "learn": "learn/04-window-big-o.md"
+    },
+    {
+      "activity": "m2-fix-window"
+    },
+    {
+      "activity": "m2-pair-target",
+      "learn": "learn/05-going-further-pair-sum.md"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m2-valid-palindrome",
+      "m2-max-sum-k"
+    ]
+  }
+}

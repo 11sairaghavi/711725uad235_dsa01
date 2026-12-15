@@ -1,0 +1,146 @@
+{
+  "description": "The calls made by is_power_of_two(16) and then is_power_of_two(12). 16 halves to 8, 4, 2 and 1, and 1 is a base case, so True comes back up through every call. 12 halves to 6 and then 3, which is odd, so False comes back.",
+  "structures": [
+    {
+      "id": "calls",
+      "kind": "stack",
+      "label": "Call stack"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "is_power_of_two(16): 16 is even and more than 1, so ask about 16 // 2 = 8.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "n = 16"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/0"
+      ]
+    },
+    {
+      "caption": "n = 8: even, ask about 4.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "n = 16",
+            "n = 8"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/1"
+      ]
+    },
+    {
+      "caption": "n = 4: even, ask about 2.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "n = 16",
+            "n = 8",
+            "n = 4"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/2"
+      ]
+    },
+    {
+      "caption": "n = 2: even, ask about 1.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "n = 16",
+            "n = 8",
+            "n = 4",
+            "n = 2"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/3"
+      ]
+    },
+    {
+      "caption": "n = 1: a base case. Return True.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "n = 16",
+            "n = 8",
+            "n = 4",
+            "n = 2",
+            "n = 1"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/4"
+      ]
+    },
+    {
+      "caption": "True is passed back down through every call. 5 calls for 16: O(log n).",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": []
+        }
+      }
+    },
+    {
+      "caption": "Now is_power_of_two(12): even, ask about 6.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "n = 12"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/0"
+      ]
+    },
+    {
+      "caption": "n = 6: even, ask about 3.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "n = 12",
+            "n = 6"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/1"
+      ]
+    },
+    {
+      "caption": "n = 3: odd, a base case. Return False, and False comes back to the first call.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "n = 12",
+            "n = 6",
+            "n = 3"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/2"
+      ]
+    }
+  ]
+}

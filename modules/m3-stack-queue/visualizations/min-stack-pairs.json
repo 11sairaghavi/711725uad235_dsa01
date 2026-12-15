@@ -1,0 +1,103 @@
+{
+  "description": "A min stack that stores each value with the smallest value so far. Pushing 5, 3, 7 and 3 stores the pairs 5 with min 5, 3 with min 3, 7 with min 3 and 3 with min 3. Popping twice leaves min 3; popping once more leaves min 5. The minimum is always on top.",
+  "structures": [
+    {
+      "id": "s",
+      "kind": "stack",
+      "label": "items: value (min so far)"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "push 5: the stack was empty, so the min so far is 5.",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": [
+            "5 (min 5)"
+          ]
+        }
+      },
+      "highlight": [
+        "s/0"
+      ]
+    },
+    {
+      "caption": "push 3: min(3, 5) = 3.",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": [
+            "5 (min 5)",
+            "3 (min 3)"
+          ]
+        }
+      },
+      "highlight": [
+        "s/1"
+      ]
+    },
+    {
+      "caption": "push 7: min(7, 3) = 3.",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": [
+            "5 (min 5)",
+            "3 (min 3)",
+            "7 (min 3)"
+          ]
+        }
+      },
+      "highlight": [
+        "s/2"
+      ]
+    },
+    {
+      "caption": "push 3: min(3, 3) = 3. getMin reads the top pair: 3.",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": [
+            "5 (min 5)",
+            "3 (min 3)",
+            "7 (min 3)",
+            "3 (min 3)"
+          ]
+        }
+      },
+      "highlight": [
+        "s/3"
+      ]
+    },
+    {
+      "caption": "pop, pop: the top pair now says min 3, still right.",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": [
+            "5 (min 5)",
+            "3 (min 3)"
+          ]
+        }
+      },
+      "highlight": [
+        "s/1"
+      ]
+    },
+    {
+      "caption": "pop: the top pair says min 5. No searching: O(1).",
+      "state": {
+        "s": {
+          "kind": "stack",
+          "items": [
+            "5 (min 5)"
+          ]
+        }
+      },
+      "highlight": [
+        "s/0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "description": "Recursive DFS flood fill on a 3 by 3 grid, starting at row 1, column 1 and painting 1s as 2. The call stack grows as the fill goes deeper: up to (0, 1), right to (0, 2), back, then left to (0, 0), down to (1, 0) and down to (2, 0). The stack holds one call per cell on the current path. The 1 at (2, 2) touches only diagonally and stays 1.",
+  "structures": [
+    {
+      "id": "row0",
+      "kind": "array",
+      "label": "row 0"
+    },
+    {
+      "id": "row1",
+      "kind": "array",
+      "label": "row 1"
+    },
+    {
+      "id": "row2",
+      "kind": "array",
+      "label": "row 2"
+    },
+    {
+      "id": "calls",
+      "kind": "stack",
+      "label": "Call stack"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "fill(1, 1): it is old colour 1, so paint it 2. Then try down, up, right, left.",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            1,
+            1,
+            1
+          ]
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            1,
+            2,
+            0
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            1,
+            0,
+            1
+          ]
+        },
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "fill(1,1)"
+          ]
+        }
+      },
+      "highlight": [
+        "row1/1",
+        "calls/0"
+      ]
+    },
+    {
+      "caption": "Down, (2, 1), is 0: return at once. Up: fill(0, 1) paints (0, 1).",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            1,
+            2,
+            1
+          ]
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            1,
+            2,
+            0
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            1,
+            0,
+            1
+          ]
+        },
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "fill(1,1)",
+            "fill(0,1)"
+          ]
+        }
+      },
+      "highlight": [
+        "row0/1",
+        "calls/1"
+      ]
+    },
+    {
+      "caption": "From (0, 1): down is already 2 and up is outside. Right: fill(0, 2) paints (0, 2).",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            1,
+            2,
+            2
+          ]
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            1,
+            2,
+            0
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            1,
+            0,
+            1
+          ]
+        },
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "fill(1,1)",
+            "fill(0,1)",
+            "fill(0,2)"
+          ]
+        }
+      },
+      "highlight": [
+        "row0/2",
+        "calls/2"
+      ]
+    },
+    {
+      "caption": "(0, 2) has no neighbour that is still 1, so fill(0, 2) returns and is popped.",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            1,
+            2,
+            2
+          ]
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            1,
+            2,
+            0
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            1,
+            0,
+            1
+          ]
+        },
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "fill(1,1)",
+            "fill(0,1)"
+          ]
+        }
+      }
+    },
+    {
+      "caption": "Back in fill(0, 1), left: fill(0, 0) paints (0, 0).",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            2,
+            2,
+            2
+          ]
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            1,
+            2,
+            0
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            1,
+            0,
+            1
+          ]
+        },
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "fill(1,1)",
+            "fill(0,1)",
+            "fill(0,0)"
+          ]
+        }
+      },
+      "highlight": [
+        "row0/0",
+        "calls/2"
+      ]
+    },
+    {
+      "caption": "From (0, 0), down: fill(1, 0) paints (1, 0).",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            2,
+            2,
+            2
+          ]
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            2,
+            2,
+            0
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            1,
+            0,
+            1
+          ]
+        },
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "fill(1,1)",
+            "fill(0,1)",
+            "fill(0,0)",
+            "fill(1,0)"
+          ]
+        }
+      },
+      "highlight": [
+        "row1/0",
+        "calls/3"
+      ]
+    },
+    {
+      "caption": "From (1, 0), down: fill(2, 0) paints (2, 0). Five calls are waiting on the stack, one per cell on the path.",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            2,
+            2,
+            2
+          ]
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            2,
+            2,
+            0
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            2,
+            0,
+            1
+          ]
+        },
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "fill(1,1)",
+            "fill(0,1)",
+            "fill(0,0)",
+            "fill(1,0)",
+            "fill(2,0)"
+          ]
+        }
+      },
+      "highlight": [
+        "row2/0",
+        "calls/4"
+      ]
+    },
+    {
+      "caption": "No neighbour is still 1. The calls return one by one until the stack is empty. (2, 2) touches only diagonally and stays 1.",
+      "state": {
+        "row0": {
+          "kind": "array",
+          "items": [
+            2,
+            2,
+            2
+          ]
+        },
+        "row1": {
+          "kind": "array",
+          "items": [
+            2,
+            2,
+            0
+          ]
+        },
+        "row2": {
+          "kind": "array",
+          "items": [
+            2,
+            0,
+            1
+          ]
+        },
+        "calls": {
+          "kind": "stack",
+          "items": []
+        }
+      },
+      "highlight": [
+        "row2/2"
+      ]
+    }
+  ]
+}

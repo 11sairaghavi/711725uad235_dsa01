@@ -1,0 +1,95 @@
+{
+  "description": "The call stack during countdown(3). Each call is pushed on top: countdown(3) prints 3, countdown(2) prints 2, countdown(1) prints 1, and countdown(0), the base case, prints go. Then the calls return and are popped one by one, newest first, until the stack is empty.",
+  "structures": [
+    {
+      "id": "calls",
+      "kind": "stack",
+      "label": "Call stack"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "countdown(3) starts and prints 3.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "countdown(3)"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/0"
+      ]
+    },
+    {
+      "caption": "It calls countdown(2), pushed on top. It prints 2.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "countdown(3)",
+            "countdown(2)"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/1"
+      ]
+    },
+    {
+      "caption": "countdown(1) is pushed and prints 1.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "countdown(3)",
+            "countdown(2)",
+            "countdown(1)"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/2"
+      ]
+    },
+    {
+      "caption": "countdown(0) is pushed. n == 0 is the base case: it prints go and returns, with no further call.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "countdown(3)",
+            "countdown(2)",
+            "countdown(1)",
+            "countdown(0)"
+          ]
+        }
+      },
+      "highlight": [
+        "calls/3"
+      ]
+    },
+    {
+      "caption": "countdown(0) is popped. countdown(1) has nothing left to do, so it returns too.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "countdown(3)",
+            "countdown(2)"
+          ]
+        }
+      }
+    },
+    {
+      "caption": "countdown(2) and then countdown(3) return. The stack is empty and the program goes on.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": []
+        }
+      }
+    }
+  ]
+}

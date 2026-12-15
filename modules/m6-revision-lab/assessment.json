@@ -1,0 +1,61 @@
+{
+  "id": "m6-quiz",
+  "title": "End-of-day quiz",
+  "description": "Ten quick questions on all six patterns, their clue words and their Big-O.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 15,
+  "shuffle_questions": true,
+  "questions": [
+    {
+      "activity_id": "m6-quiz-bigo",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m6-quiz-two-sum",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m6-quiz-window",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m6-quiz-stack",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m6-quiz-bfs",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m6-quiz-base",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m6-quiz-predict",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m6-match-clues",
+      "points": 15,
+      "required": true
+    },
+    {
+      "activity_id": "m6-which-2",
+      "points": 5,
+      "required": false
+    },
+    {
+      "activity_id": "m6-which-3",
+      "points": 5,
+      "required": false
+    }
+  ]
+}

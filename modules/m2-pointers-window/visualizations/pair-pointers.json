@@ -1,0 +1,76 @@
+{
+  "description": "Two pointers on the sorted list [1, 2, 3, 4, 6] looking for a pair that adds up to 6. left starts at index 0 and right at index 4. When the sum is too big, right moves left; when it is too small, left moves right. They stop at indexes 1 and 3, because 2 + 4 = 6.",
+  "structures": [
+    {
+      "id": "nums",
+      "kind": "array",
+      "label": "nums (sorted, target 6)"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "left = 0, right = 4. 1 + 6 = 7 is too big, so move right one step left.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "pointers": {
+            "left": 0,
+            "right": 4
+          }
+        }
+      }
+    },
+    {
+      "caption": "left = 0, right = 3. 1 + 4 = 5 is too small, so move left one step right.",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "pointers": {
+            "left": 0,
+            "right": 3
+          }
+        }
+      },
+      "highlight": [
+        "nums/3"
+      ]
+    },
+    {
+      "caption": "left = 1, right = 3. 2 + 4 = 6. Found the pair [1, 3].",
+      "state": {
+        "nums": {
+          "kind": "array",
+          "items": [
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "pointers": {
+            "left": 1,
+            "right": 3
+          }
+        }
+      },
+      "highlight": [
+        "nums/1",
+        "nums/3"
+      ]
+    }
+  ]
+}
