@@ -66,7 +66,7 @@
     {
       "id": "binary-search",
       "title": "I can halve a sorted search space with binary search",
-      "state": "not_started",
+      "state": "practising",
       "modules": [
         {
           "module_id": "m4-binary-search",
