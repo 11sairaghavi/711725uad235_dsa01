@@ -30,24 +30,24 @@
     {
       "id": "two-pointers",
       "title": "I can walk two pointers in from both ends of a list",
-      "state": "practising",
+      "state": "can_do",
       "modules": [
         {
           "module_id": "m2-pointers-window",
           "title": "Two pointers and sliding window",
-          "done": false
+          "done": true
         }
       ]
     },
     {
       "id": "sliding-window",
       "title": "I can slide a fixed-size window instead of re-adding every sum",
-      "state": "practising",
+      "state": "can_do",
       "modules": [
         {
           "module_id": "m2-pointers-window",
           "title": "Two pointers and sliding window",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -112,7 +112,7 @@
       ]
     }
   ],
-  "skills_can_do": 2,
+  "skills_can_do": 4,
   "checkpoints": [
     {
       "module_id": "m1-big-o-hashing",
@@ -124,9 +124,9 @@
     {
       "module_id": "m2-pointers-window",
       "title": "Two pointers and sliding window",
-      "best_percent": null,
+      "best_percent": 100,
       "needed_percent": 60,
-      "passed": false
+      "passed": true
     },
     {
       "module_id": "m3-stack-queue",
@@ -157,7 +157,7 @@
       "passed": false
     }
   ],
-  "modules_complete": 1,
+  "modules_complete": 2,
   "modules_total": 6,
   "project": null,
   "course_complete": false
