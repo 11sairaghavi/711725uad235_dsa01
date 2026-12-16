@@ -1,0 +1,560 @@
+{
+  "app_version": "0.3.1",
+  "content_id": "dsa-six-patterns",
+  "content_version": "1.0.0",
+  "course_commit": "9ffbbd0d905c1f84886d9190764e0ebee9c31695",
+  "generated_at": "2026-12-16T05:10:42Z",
+  "installation_id": "7a7b69b1-5582-46d0-bf02-9b3e797bd2bb",
+  "integrity_flags": [],
+  "log_head_hash": "b1d09a24f6301057870e9240a01e1cf17bb2b03fc2ebb3003ca26aa1954415b6",
+  "log_head_seq": 1,
+  "previous_commit": null,
+  "previous_snapshot_hash": null,
+  "sealed_count": 0,
+  "sealed_head_sha256": null,
+  "snapshot_id": "fa81b292-b8c5-4a40-af8e-cd31ec6e42ff",
+  "snapshot_schema_version": "1.0",
+  "summary": {
+    "achievements": [
+      {
+        "earned_at": "2026-12-16T05:10:40Z",
+        "id": "first_steps"
+      }
+    ],
+    "modules": [
+      {
+        "activities": [
+          {
+            "activity_id": "m1-check-count",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m1-check-dominant",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m1-check-structure",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m1-contains-duplicate",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m1-doubling",
+            "attempts": 1,
+            "best_score": {
+              "max": 1,
+              "score": 1
+            },
+            "passed": true
+          },
+          {
+            "activity_id": "m1-fix-duplicate",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m1-in-set",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m1-match-big-o",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m1-order-two-sum",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m1-predict-steps",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m1-two-sum",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m1-valid-anagram",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          }
+        ],
+        "activities_passed": 1,
+        "activities_total": 12,
+        "best_assessment": null,
+        "module_id": "m1-big-o-hashing"
+      },
+      {
+        "activities": [
+          {
+            "activity_id": "m2-check-bigo",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m2-check-clue",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m2-check-sorted",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m2-fill-window",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m2-fix-palindrome",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m2-fix-window",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m2-max-sum-k",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m2-pair-target",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m2-palindrome-cleanup",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m2-predict-reverse",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m2-valid-palindrome",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m2-window-clues",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          }
+        ],
+        "activities_passed": 0,
+        "activities_total": 12,
+        "best_assessment": null,
+        "module_id": "m2-pointers-window"
+      },
+      {
+        "activities": [
+          {
+            "activity_id": "m3-check-pop0",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m3-check-predict",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m3-check-which",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m3-fill-parentheses",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m3-fix-queue",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m3-match-ops",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m3-min-stack",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m3-predict-queue",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m3-predict-stack",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m3-queue-stacks",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m3-real-life",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m3-valid-parentheses",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          }
+        ],
+        "activities_passed": 0,
+        "activities_total": 12,
+        "best_assessment": null,
+        "module_id": "m3-stack-queue"
+      },
+      {
+        "activities": [
+          {
+            "activity_id": "m4-binary-search",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m4-check-1024",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m4-check-clue",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m4-check-insert",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m4-first-bad",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m4-fix-binary-search",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m4-log-steps",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m4-needs-sorted",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m4-order-binary-search",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m4-predict-mids",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m4-search-insert",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          }
+        ],
+        "activities_passed": 0,
+        "activities_total": 11,
+        "best_assessment": null,
+        "module_id": "m4-binary-search"
+      },
+      {
+        "activities": [
+          {
+            "activity_id": "m5-base-case",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m5-check-depth",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m5-check-leaf",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m5-check-queue",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m5-fill-dfs",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m5-flood-fill",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m5-flood-fill-bfs",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m5-islands",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m5-match-tree-words",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m5-max-depth",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m5-order-bfs",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m5-power-of-two",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m5-predict-countdown",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m5-predict-fib",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m5-predict-unwind",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m5-tree-depth",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          }
+        ],
+        "activities_passed": 0,
+        "activities_total": 16,
+        "best_assessment": null,
+        "module_id": "m5-recursion-trees-grids"
+      },
+      {
+        "activities": [
+          {
+            "activity_id": "m6-climbing-stairs",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m6-match-clues",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m6-order-method",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m6-predict-memo",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m6-quiz-base",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m6-quiz-bfs",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m6-quiz-bigo",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m6-quiz-predict",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m6-quiz-stack",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m6-quiz-two-sum",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m6-quiz-window",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m6-search-insert",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m6-two-sum",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m6-valid-anagram",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m6-which-1",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m6-which-2",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          },
+          {
+            "activity_id": "m6-which-3",
+            "attempts": 0,
+            "best_score": null,
+            "passed": false
+          }
+        ],
+        "activities_passed": 0,
+        "activities_total": 17,
+        "best_assessment": null,
+        "module_id": "m6-revision-lab"
+      }
+    ],
+    "xp_total": 8
+  },
+  "work_files": []
+}

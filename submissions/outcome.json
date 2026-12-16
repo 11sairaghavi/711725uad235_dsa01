@@ -1,0 +1,164 @@
+{
+  "content_id": "dsa-six-patterns",
+  "title": "Data Structures and Algorithms: Six Patterns",
+  "outcome": "Read an easy problem, name the pattern that fits from its clue words, solve it in Python first by brute force and then the better way, and state the Big-O of both.",
+  "skills": [
+    {
+      "id": "big-o",
+      "title": "I can read the Big-O of a function from its loops",
+      "state": "practising",
+      "modules": [
+        {
+          "module_id": "m1-big-o-hashing",
+          "title": "Big-O, arrays and hashing",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "hashing",
+      "title": "I can use a dict or set to replace a nested loop",
+      "state": "practising",
+      "modules": [
+        {
+          "module_id": "m1-big-o-hashing",
+          "title": "Big-O, arrays and hashing",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "two-pointers",
+      "title": "I can walk two pointers in from both ends of a list",
+      "state": "not_started",
+      "modules": [
+        {
+          "module_id": "m2-pointers-window",
+          "title": "Two pointers and sliding window",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "sliding-window",
+      "title": "I can slide a fixed-size window instead of re-adding every sum",
+      "state": "not_started",
+      "modules": [
+        {
+          "module_id": "m2-pointers-window",
+          "title": "Two pointers and sliding window",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "stack-queue",
+      "title": "I can use a stack for last in, first out and a queue for first in, first out",
+      "state": "not_started",
+      "modules": [
+        {
+          "module_id": "m3-stack-queue",
+          "title": "Stack and queue",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "binary-search",
+      "title": "I can halve a sorted search space with binary search",
+      "state": "not_started",
+      "modules": [
+        {
+          "module_id": "m4-binary-search",
+          "title": "Binary search",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "recursion",
+      "title": "I can write a recursive function with a base case",
+      "state": "not_started",
+      "modules": [
+        {
+          "module_id": "m5-recursion-trees-grids",
+          "title": "Recursion, trees and grid search",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "trees-grids",
+      "title": "I can find a tree's depth and flood-fill a grid with DFS or BFS",
+      "state": "not_started",
+      "modules": [
+        {
+          "module_id": "m5-recursion-trees-grids",
+          "title": "Recursion, trees and grid search",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "recognise-pattern",
+      "title": "I can spot which pattern a problem needs from its clue words",
+      "state": "not_started",
+      "modules": [
+        {
+          "module_id": "m6-revision-lab",
+          "title": "Lab: revision and practice round",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "skills_can_do": 0,
+  "checkpoints": [
+    {
+      "module_id": "m1-big-o-hashing",
+      "title": "Big-O, arrays and hashing",
+      "best_percent": null,
+      "needed_percent": 60,
+      "passed": false
+    },
+    {
+      "module_id": "m2-pointers-window",
+      "title": "Two pointers and sliding window",
+      "best_percent": null,
+      "needed_percent": 60,
+      "passed": false
+    },
+    {
+      "module_id": "m3-stack-queue",
+      "title": "Stack and queue",
+      "best_percent": null,
+      "needed_percent": 60,
+      "passed": false
+    },
+    {
+      "module_id": "m4-binary-search",
+      "title": "Binary search",
+      "best_percent": null,
+      "needed_percent": 60,
+      "passed": false
+    },
+    {
+      "module_id": "m5-recursion-trees-grids",
+      "title": "Recursion, trees and grid search",
+      "best_percent": null,
+      "needed_percent": 60,
+      "passed": false
+    },
+    {
+      "module_id": "m6-revision-lab",
+      "title": "Lab: revision and practice round",
+      "best_percent": null,
+      "needed_percent": 60,
+      "passed": false
+    }
+  ],
+  "modules_complete": 0,
+  "modules_total": 6,
+  "project": null,
+  "course_complete": false
+}
