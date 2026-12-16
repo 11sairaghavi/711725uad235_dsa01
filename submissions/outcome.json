@@ -78,7 +78,7 @@
     {
       "id": "recursion",
       "title": "I can write a recursive function with a base case",
-      "state": "not_started",
+      "state": "practising",
       "modules": [
         {
           "module_id": "m5-recursion-trees-grids",
@@ -90,7 +90,7 @@
     {
       "id": "trees-grids",
       "title": "I can find a tree's depth and flood-fill a grid with DFS or BFS",
-      "state": "not_started",
+      "state": "practising",
       "modules": [
         {
           "module_id": "m5-recursion-trees-grids",
