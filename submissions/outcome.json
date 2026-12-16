@@ -54,12 +54,12 @@
     {
       "id": "stack-queue",
       "title": "I can use a stack for last in, first out and a queue for first in, first out",
-      "state": "practising",
+      "state": "can_do",
       "modules": [
         {
           "module_id": "m3-stack-queue",
           "title": "Stack and queue",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -112,7 +112,7 @@
       ]
     }
   ],
-  "skills_can_do": 4,
+  "skills_can_do": 5,
   "checkpoints": [
     {
       "module_id": "m1-big-o-hashing",
@@ -131,9 +131,9 @@
     {
       "module_id": "m3-stack-queue",
       "title": "Stack and queue",
-      "best_percent": null,
+      "best_percent": 100,
       "needed_percent": 60,
-      "passed": false
+      "passed": true
     },
     {
       "module_id": "m4-binary-search",
@@ -157,7 +157,7 @@
       "passed": false
     }
   ],
-  "modules_complete": 2,
+  "modules_complete": 3,
   "modules_total": 6,
   "project": null,
   "course_complete": false
