@@ -54,7 +54,7 @@
     {
       "id": "stack-queue",
       "title": "I can use a stack for last in, first out and a queue for first in, first out",
-      "state": "not_started",
+      "state": "practising",
       "modules": [
         {
           "module_id": "m3-stack-queue",
