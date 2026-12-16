@@ -66,12 +66,12 @@
     {
       "id": "binary-search",
       "title": "I can halve a sorted search space with binary search",
-      "state": "practising",
+      "state": "can_do",
       "modules": [
         {
           "module_id": "m4-binary-search",
           "title": "Binary search",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -112,7 +112,7 @@
       ]
     }
   ],
-  "skills_can_do": 5,
+  "skills_can_do": 6,
   "checkpoints": [
     {
       "module_id": "m1-big-o-hashing",
@@ -138,9 +138,9 @@
     {
       "module_id": "m4-binary-search",
       "title": "Binary search",
-      "best_percent": null,
+      "best_percent": 85,
       "needed_percent": 60,
-      "passed": false
+      "passed": true
     },
     {
       "module_id": "m5-recursion-trees-grids",
@@ -157,7 +157,7 @@
       "passed": false
     }
   ],
-  "modules_complete": 3,
+  "modules_complete": 4,
   "modules_total": 6,
   "project": null,
   "course_complete": false
