@@ -78,24 +78,24 @@
     {
       "id": "recursion",
       "title": "I can write a recursive function with a base case",
-      "state": "practising",
+      "state": "can_do",
       "modules": [
         {
           "module_id": "m5-recursion-trees-grids",
           "title": "Recursion, trees and grid search",
-          "done": false
+          "done": true
         }
       ]
     },
     {
       "id": "trees-grids",
       "title": "I can find a tree's depth and flood-fill a grid with DFS or BFS",
-      "state": "practising",
+      "state": "can_do",
       "modules": [
         {
           "module_id": "m5-recursion-trees-grids",
           "title": "Recursion, trees and grid search",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -112,7 +112,7 @@
       ]
     }
   ],
-  "skills_can_do": 6,
+  "skills_can_do": 8,
   "checkpoints": [
     {
       "module_id": "m1-big-o-hashing",
@@ -145,9 +145,9 @@
     {
       "module_id": "m5-recursion-trees-grids",
       "title": "Recursion, trees and grid search",
-      "best_percent": null,
+      "best_percent": 100,
       "needed_percent": 60,
-      "passed": false
+      "passed": true
     },
     {
       "module_id": "m6-revision-lab",
@@ -157,7 +157,7 @@
       "passed": false
     }
   ],
-  "modules_complete": 4,
+  "modules_complete": 5,
   "modules_total": 6,
   "project": null,
   "course_complete": false
