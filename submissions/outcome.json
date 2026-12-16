@@ -6,24 +6,24 @@
     {
       "id": "big-o",
       "title": "I can read the Big-O of a function from its loops",
-      "state": "practising",
+      "state": "can_do",
       "modules": [
         {
           "module_id": "m1-big-o-hashing",
           "title": "Big-O, arrays and hashing",
-          "done": false
+          "done": true
         }
       ]
     },
     {
       "id": "hashing",
       "title": "I can use a dict or set to replace a nested loop",
-      "state": "practising",
+      "state": "can_do",
       "modules": [
         {
           "module_id": "m1-big-o-hashing",
           "title": "Big-O, arrays and hashing",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -112,14 +112,14 @@
       ]
     }
   ],
-  "skills_can_do": 0,
+  "skills_can_do": 2,
   "checkpoints": [
     {
       "module_id": "m1-big-o-hashing",
       "title": "Big-O, arrays and hashing",
-      "best_percent": null,
+      "best_percent": 85,
       "needed_percent": 60,
-      "passed": false
+      "passed": true
     },
     {
       "module_id": "m2-pointers-window",
@@ -157,7 +157,7 @@
       "passed": false
     }
   ],
-  "modules_complete": 0,
+  "modules_complete": 1,
   "modules_total": 6,
   "project": null,
   "course_complete": false
