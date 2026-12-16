@@ -30,7 +30,7 @@
     {
       "id": "two-pointers",
       "title": "I can walk two pointers in from both ends of a list",
-      "state": "not_started",
+      "state": "practising",
       "modules": [
         {
           "module_id": "m2-pointers-window",
@@ -42,7 +42,7 @@
     {
       "id": "sliding-window",
       "title": "I can slide a fixed-size window instead of re-adding every sum",
-      "state": "not_started",
+      "state": "practising",
       "modules": [
         {
           "module_id": "m2-pointers-window",
